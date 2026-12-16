@@ -1,0 +1,27 @@
+# Central Nutri — MVP
+
+Plataforma web de educação, ferramentas e organização profissional para estudantes de Nutrição e nutricionistas.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev      # desenvolvimento
+npm test         # testes das fórmulas (vitest)
+npm run build    # build de produção em dist/
+```
+
+## Stack
+React 19 + TypeScript (strict) + Tailwind CSS v4 + Vite. Ícones: lucide-react. Sem backend nesta versão.
+
+## Estrutura
+```
+src/
+  lib/calc.ts         fórmulas puras (energia, macros, IMC, dobras, precificação, conversões) + testes
+  lib/storage.ts      camada de persistência (driver localStorage, trocável por API)
+  store/AppContext.tsx  navegação, favoritos, progresso, perfil, notificações, toasts
+  data/               conteúdos (clínica, exames, trilhas, casos, modelos) + catálogo de busca
+  components/         Layout (menu lateral/mobile), busca global, UI base, modelo editável
+  pages/              uma página por módulo (carregadas sob demanda)
+```
+Veja `docs/ARQUITETURA.md` para decisões técnicas e o que depende de integração futura.
