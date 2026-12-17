@@ -1,19 +1,27 @@
 import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { GlobalSearch, useAbrirItem } from '../components/GlobalSearch'
-import { Badge, Card, cx, Folha, ProgressBar, SectionTitle, Button } from '../components/ui'
+import { Badge, Card, Folha, ProgressBar, SectionTitle, Button } from '../components/ui'
 import { porId, ROTULO_TIPO, CALCULADORAS } from '../data/catalogo'
 import { TRILHAS, TODAS_AULAS } from '../data/academy'
 import { tempoRelativo } from '../lib/format'
 import type { ViewId } from '../data/types'
 
-const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethoscope; bg: string; ic: string }[] = [
-  { id: 'clinica', titulo: 'Central Clínica', texto: 'Condutas, estudos, biblioteca de exames e materiais de apoio.', icon: Stethoscope, bg: 'bg-salvia', ic: 'bg-oliva text-creme' },
-  { id: 'calculadoras', titulo: 'Calculadoras', texto: 'Ferramentas nutricionais, fórmulas e resultados explicados.', icon: Calculator, bg: 'bg-white', ic: 'bg-manteiga text-[#6b5617]' },
-  { id: 'academy', titulo: 'Nutri Academy', texto: 'Trilhas de aprendizagem, quizzes e casos clínicos interativos.', icon: GraduationCap, bg: 'bg-rosa-2', ic: 'bg-rosa text-[#8a4a3f]' },
-  { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, bg: 'bg-white', ic: 'bg-salvia text-oliva-escuro' },
-  { id: 'studio', titulo: 'Studio Criativo', texto: 'Templates, calendário editorial e conteúdos editáveis.', icon: Palette, bg: 'bg-manteiga-2', ic: 'bg-white text-[#6b5617]' },
-  { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Agenda de atendimentos e checklist do dia.', icon: ClipboardList, bg: 'bg-white', ic: 'bg-rosa text-[#8a4a3f]' },
+const PASTEL = {
+  verde: { bg: '#e3ecd9', borda: '#cfdcbf', ic: '#c7d9b4', cor: '#4d6a33' },
+  amarelo: { bg: '#fbf0c9', borda: '#f1e0a0', ic: '#f5dd8a', cor: '#7a5d10' },
+  rosa: { bg: '#fbe3e3', borda: '#f2cccd', ic: '#f4c4c6', cor: '#8f4048' },
+  azul: { bg: '#dfeaf6', borda: '#c8dbee', ic: '#bcd4ec', cor: '#34597d' },
+}
+type Pastel = keyof typeof PASTEL
+
+const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethoscope; tom: Pastel }[] = [
+  { id: 'clinica', titulo: 'Central Clínica', texto: 'Interpretação de exames, condutas, estudos e biblioteca clínica.', icon: Stethoscope, tom: 'verde' },
+  { id: 'calculadoras', titulo: 'Calculadoras', texto: 'Ferramentas nutricionais, fórmulas e resultados explicados.', icon: Calculator, tom: 'amarelo' },
+  { id: 'academy', titulo: 'Nutri Academy', texto: 'Trilhas de aprendizagem, quizzes e casos clínicos interativos.', icon: GraduationCap, tom: 'rosa' },
+  { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, tom: 'azul' },
+  { id: 'studio', titulo: 'Studio Criativo', texto: 'Templates, calendário editorial e conteúdos editáveis.', icon: Palette, tom: 'rosa' },
+  { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Agenda de atendimentos e checklist do dia.', icon: ClipboardList, tom: 'verde' },
 ]
 
 const NOVIDADES = [
@@ -76,22 +84,24 @@ export default function Dashboard() {
 
       {/* Módulos */}
       <section>
-        <SectionTitle>Seu ecossistema</SectionTitle>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <h2 className="mb-5 text-[34px] leading-tight font-medium sm:text-[40px]">Seu ecossistema</h2>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {MODULOS.map((m, i) => {
             const Icon = m.icon
+            const c = PASTEL[m.tom]
             return (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => navigate(m.id)}
-                className={cx('card group relative flex min-h-[176px] flex-col items-start overflow-hidden p-6 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-lg cursor-pointer fade-in', m.bg)}
-                style={{ animationDelay: `${i * 40}ms` }}
+                className="group relative flex min-h-[250px] flex-col items-start overflow-hidden rounded-[28px] border p-7 text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer fade-in"
+                style={{ animationDelay: `${i * 40}ms`, background: c.bg, borderColor: c.borda }}
               >
-                <span className={cx('flex size-12 items-center justify-center rounded-2xl', m.ic)}><Icon className="size-6" strokeWidth={1.7} /></span>
-                <span className="serif mt-5 text-[24px] leading-tight font-medium">{m.titulo}</span>
-                <span className="mt-1.5 max-w-[30ch] text-[15px] text-grafite-2">{m.texto}</span>
-                <ArrowUpRight className="absolute right-5 top-5 size-5 text-grafite-2 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-oliva" />
+                <Icon aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 size-40 opacity-[.12] transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color: c.cor }} strokeWidth={1.2} />
+                <span className="flex size-[76px] items-center justify-center rounded-[24px] shadow-sm transition group-hover:scale-105" style={{ background: c.ic, color: c.cor }}><Icon className="size-10" strokeWidth={1.6} /></span>
+                <span className="serif mt-6 text-[30px] leading-tight font-medium" style={{ color: c.cor }}>{m.titulo}</span>
+                <span className="relative mt-2 max-w-[30ch] text-[16px] text-grafite-2">{m.texto}</span>
+                <span className="absolute right-6 top-6 flex size-10 items-center justify-center rounded-full bg-white/70 transition group-hover:bg-white" style={{ color: c.cor }}><ArrowUpRight className="size-5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
               </button>
             )
           })}
