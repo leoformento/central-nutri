@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, BookOpen, FlaskConical, Search, Stethoscope, CalendarCheck, UserCheck, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, BookOpen, FlaskConical, Search, Stethoscope, CalendarCheck, UserCheck, AlertTriangle, Gauge } from 'lucide-react'
+import InterpretarExames, { FAIXAS_PADRAO } from './InterpretarExames'
 import { useApp } from '../store/AppContext'
 import { CONTEUDOS, CATEGORIAS_CLINICA } from '../data/clinica'
 import { EXAMES } from '../data/exames'
@@ -7,16 +8,17 @@ import { Aviso, Badge, Button, Card, cx, FavButton, PageHeader, Tabs, Vazio } fr
 import { fmtData, normalizar } from '../lib/format'
 import type { Conteudo, Exame } from '../data/types'
 
-type Aba = 'biblioteca' | 'exames'
+type Aba = 'interpretar' | 'biblioteca' | 'exames'
 
 export default function Clinica() {
   const { param, clearParam, registrarAcesso } = useApp()
-  const [aba, setAba] = useState<Aba>('biblioteca')
+  const [aba, setAba] = useState<Aba>('interpretar')
   const [aberto, setAberto] = useState<string | null>(null)
 
   useEffect(() => {
     if (!param) return
     if (param === 'exames') { setAba('exames'); setAberto(null) }
+    else if (param === 'interpretar') { setAba('interpretar'); setAberto(null) }
     else if (param.startsWith('ex-')) { setAba('exames'); setAberto(param) }
     else if (CONTEUDOS.some(c => c.id === param)) { setAba('biblioteca'); setAberto(param) }
     clearParam()
@@ -36,8 +38,8 @@ export default function Clinica() {
         <DetalheExame e={exame} voltar={() => setAberto(null)} />
       ) : (
         <>
-          <Tabs<Aba> ativo={aba} onChange={setAba} tabs={[{ id: 'biblioteca', label: 'Biblioteca clínica', icon: <BookOpen className="size-4" /> }, { id: 'exames', label: 'Biblioteca de exames', icon: <FlaskConical className="size-4" /> }]} />
-          {aba === 'biblioteca' ? <ListaConteudos abrir={abrir} /> : <ListaExames abrir={id => abrir(id)} />}
+          <Tabs<Aba> ativo={aba} onChange={setAba} tabs={[{ id: 'interpretar', label: 'Interpretar resultados', icon: <Gauge className="size-4" /> }, { id: 'biblioteca', label: 'Biblioteca clínica', icon: <BookOpen className="size-4" /> }, { id: 'exames', label: 'Biblioteca de exames', icon: <FlaskConical className="size-4" /> }]} />
+          {aba === 'interpretar' ? <InterpretarExames /> : aba === 'biblioteca' ? <ListaConteudos abrir={abrir} /> : <ListaExames abrir={id => abrir(id)} />}
         </>
       )}
     </div>
@@ -157,7 +159,7 @@ function ListaExames({ abrir }: { abrir: (id: string) => void }) {
         <span className="num">{lista.length} exame{lista.length !== 1 && 's'}</span>
         {ativos > 0 && <Button variante="fantasma" tamanho="sm" onClick={() => { setNome(''); setPat(''); setNut(''); setEsp('') }}>Limpar filtros ({ativos})</Button>}
       </div>
-      <Aviso tom="rosa" titulo="Nenhum exame isolado define diagnóstico">Esta biblioteca não exibe valores de referência: eles variam por laboratório, método e população. Use sempre o intervalo informado no próprio laudo e interprete em conjunto com a avaliação clínica.</Aviso>
+      <Aviso tom="rosa" titulo="Nenhum exame isolado define diagnóstico">Os valores de referência variam por laboratório, método e população. Para classificar um resultado como baixo, normal ou alto, use a aba “Interpretar resultados”, e interprete sempre em conjunto com a avaliação clínica.</Aviso>
       {lista.length === 0 ? <Vazio titulo="Nenhum exame com esses filtros" texto="Remova algum filtro para ver mais resultados." /> : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {lista.map(e => (
@@ -205,7 +207,7 @@ function DetalheExame({ e, voltar }: { e: Exame; voltar: () => void }) {
           <span><strong className="text-grafite">Patologias:</strong> {e.patologias.join(', ')}</span>
           <span><strong className="text-grafite">Especialidades:</strong> {e.especialidades.join(', ')}</span>
         </div>
-        <div className="mt-6"><Aviso tom="rosa" titulo="Valores de referência"><span className="inline-flex items-center gap-1"><AlertTriangle className="size-4" /> Não exibidos nesta versão.</span> Consulte o intervalo informado no laudo, considerando população, unidade e método do laboratório. Resultado isolado não é diagnóstico.</Aviso></div>
+        <div className="mt-6"><Aviso tom="rosa" titulo="Valores de referência">{(() => { const mapa: Record<string, string> = { ferritina: 'ferritina', 'vitamina-b12': 'b12', 'vitamina-d': 'vitd', tsh: 'tsh', creatinina: 'creatinina' }; const fx = FAIXAS_PADRAO.find(x => x.id === mapa[e.id]); return fx ? <>Faixa usada no interpretador: <strong className="num">{fx.porSexo ? `F ${fx.porSexo.feminino.join('–')} · M ${fx.porSexo.masculino.join('–')}` : `${fx.min}–${fx.max}`} {fx.unidade}</strong> ({fx.origem === 'alvo' ? 'faixa adequada definida pela profissional' : 'referência usual para adultos'}). Confira o intervalo e a unidade do próprio laudo. </> : <><span className="inline-flex items-center gap-1"><AlertTriangle className="size-4" /> Use o intervalo informado no laudo,</span> considerando população, unidade e método do laboratório. </> })()}Resultado isolado não é diagnóstico.</Aviso></div>
         <div className="mt-6">
           <h4 className="serif text-lg">Referências</h4>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-[14px] text-grafite-2">{e.referencias.map(r => <li key={r}>{r}</li>)}</ol>

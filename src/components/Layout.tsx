@@ -23,14 +23,14 @@ export const NAV: { id: ViewId; label: string; icon: typeof Home; grupo: 1 | 2 }
   { id: 'perfil', label: 'Meu Perfil', icon: UserRound, grupo: 2 },
 ]
 
-export function Logo({ compacto }: { compacto?: boolean }) {
+export function Logo({ compacto, className }: { compacto?: boolean; className?: string }) {
   return (
     <span className="flex items-center gap-2.5">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-oliva text-creme">
         <svg viewBox="0 0 32 32" className="size-6" aria-hidden fill="currentColor"><path d="M16 26c-6-2.4-8.4-7.2-7.2-14.4 6 0 9.6 3.6 9.6 9.6 0-6 2.4-9.6 7.2-10.8 0 7.2-3.6 13.2-9.6 15.6z" /></svg>
       </span>
       {!compacto && (
-        <span className="leading-none">
+        <span className={cx('leading-none', className)}>
           <span className="serif block whitespace-nowrap text-[19px] font-medium text-grafite sm:text-[21px]">Central Nutri</span>
         </span>
       )}
@@ -141,7 +141,7 @@ function Topbar({ abrirMenu }: { abrirMenu: () => void }) {
     <header className="sticky top-0 z-20 border-b border-linha/70 bg-creme/85 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-2 px-4 sm:px-6 lg:h-[76px] lg:px-8">
         <IconButton label="Abrir menu" className="lg:hidden" onClick={abrirMenu}><Menu className="size-5" /></IconButton>
-        <button type="button" onClick={() => navigate('inicio')} className="lg:hidden cursor-pointer" aria-label="Ir para o início"><Logo /></button>
+        <button type="button" onClick={() => navigate('inicio')} className="lg:hidden cursor-pointer" aria-label="Ir para o início"><Logo className="max-[430px]:hidden" /></button>
         <div className="hidden flex-1 md:block md:max-w-xl"><GlobalSearch /></div>
         <div className="ml-auto flex items-center gap-1">
           <IconButton label="Buscar" className="md:hidden" onClick={() => setBuscaMobile(true)}><Search className="size-5" /></IconButton>

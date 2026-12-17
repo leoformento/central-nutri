@@ -78,3 +78,14 @@ describe('conversão', () => {
     expect(converter(2.5, 'kg', 'g', NaN)).toBe(2500)
   })
 })
+
+import { classificar, FAIXAS_PADRAO } from '../pages/InterpretarExames'
+describe('interpretador de exames', () => {
+  it('classifica baixo/normal/alto com limites inclusivos', () => {
+    const f = FAIXAS_PADRAO.find(x => x.id === 'ferritina')!
+    expect(classificar(69, f.min, f.max)).toBe('baixo')
+    expect(classificar(70, f.min, f.max)).toBe('normal')
+    expect(classificar(150, f.min, f.max)).toBe('normal')
+    expect(classificar(151, f.min, f.max)).toBe('alto')
+  })
+})

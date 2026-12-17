@@ -13,13 +13,13 @@ const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethos
   { id: 'academy', titulo: 'Nutri Academy', texto: 'Trilhas de aprendizagem, quizzes e casos clínicos interativos.', icon: GraduationCap, bg: 'bg-rosa-2', ic: 'bg-rosa text-[#8a4a3f]' },
   { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, bg: 'bg-white', ic: 'bg-salvia text-oliva-escuro' },
   { id: 'studio', titulo: 'Studio Criativo', texto: 'Templates, calendário editorial e conteúdos editáveis.', icon: Palette, bg: 'bg-manteiga-2', ic: 'bg-white text-[#6b5617]' },
-  { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Checklists, rotinas e materiais de atendimento.', icon: ClipboardList, bg: 'bg-white', ic: 'bg-rosa text-[#8a4a3f]' },
+  { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Agenda de atendimentos e checklist do dia.', icon: ClipboardList, bg: 'bg-white', ic: 'bg-rosa text-[#8a4a3f]' },
 ]
 
 const NOVIDADES = [
   { titulo: 'Simulador de precificação', texto: 'Descubra o preço médio da sua consulta.', view: 'carreira' as ViewId, param: 'precificacao' },
   { titulo: '3 casos clínicos fictícios', texto: 'Treine raciocínio clínico com feedback.', view: 'academy' as ViewId, param: 'casos' },
-  { titulo: 'Biblioteca de exames', texto: '12 exames com cuidados de interpretação.', view: 'clinica' as ViewId, param: 'exames' },
+  { titulo: 'Interpretar resultados de exames', texto: 'Digite o valor e veja se está baixo, normal ou alto.', view: 'clinica' as ViewId, param: 'interpretar' },
 ]
 
 export default function Dashboard() {
@@ -56,7 +56,7 @@ export default function Dashboard() {
             <p className="mt-3 max-w-xl text-[17px] text-creme/85">Tudo o que você precisa para crescer na nutrição, em um só lugar.</p>
             <div className="mt-7 max-w-xl text-grafite"><GlobalSearch variante="hero" /></div>
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              {['Ferritina', 'Mifflin', 'Precificação', 'Anamnese'].map(s => (
+              {['Ferritina', 'Mifflin', 'Precificação', 'Agenda'].map(s => (
                 <span key={s} className="rounded-full bg-creme/10 px-3 py-1 text-creme/85">{s}</span>
               ))}
             </div>
