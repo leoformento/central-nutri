@@ -34,5 +34,8 @@ Para a nuvem: implementar um driver de API (ex.: Supabase/Postgres) com as mesma
 | Integração com Canva | App registrado no Canva Developers + OAuth (hoje: apenas links) |
 | Notificações reais (e-mail/push) | Serviço de e-mail e jobs agendados |
 | Atualização automática do calendário de eventos | Banco de dados (ou repositório) + rotina semanal agendada com acesso à internet. Ver `docs/AUTOMACAO-EVENTOS.md` |
+| Curadoria automática da biblioteca científica | Rotina agendada com acesso a PubMed/Crossref/medRxiv + banco de dados + tela de validação. Ver `docs/AUTOMACAO-BIBLIOTECA.md` |
+| Assistente de IA da biblioteca | Servidor + API do Claude + busca nos materiais validados, com citações obrigatórias (fora do MVP: sem IA clínica) |
+| Resumo semanal por e-mail | Serviço de e-mail + cadastro de assinantes |
 | Descontos de eventos para membros | Parcerias formais com organizadores |
 | Comunidade moderada | Backend, moderação e termos de uso |

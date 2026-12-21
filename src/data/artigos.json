@@ -1,0 +1,428 @@
+{
+  "versao": 1,
+  "atualizadoEm": "2026-12-21",
+  "metodo": "Acervo inicial com estudos de referência por área, escolhidos manualmente. Os dados bibliográficos foram conferidos em registros indexados (PubMed e páginas das revistas) por busca na web em 21/12/2026. Os resumos em português são rascunhos e aguardam validação da equipe técnica.",
+  "artigos": [
+    {
+      "id": "direct-2018",
+      "tituloOriginal": "Primary care-led weight management for remission of type 2 diabetes (DiRECT): an open-label, cluster-randomised trial",
+      "tituloPT": "Controle de peso na atenção primária para remissão do diabetes tipo 2 (DiRECT): ensaio aberto, randomizado por cluster",
+      "autores": "Lean MEJ, Leslie WS, Barnes AC, et al.",
+      "revista": "The Lancet",
+      "publicadoEm": "2018-02",
+      "citacao": "Lancet. 2018;391(10120):541-551",
+      "doi": "10.1016/S0140-6736(17)33102-1",
+      "area": "clinica",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Ensaio em clínicas de atenção primária do Reino Unido com 306 adultos com diabetes tipo 2 diagnosticado havia até 6 anos, IMC de 27 a 45 kg/m² e sem uso de insulina. O grupo intervenção suspendeu medicamentos para diabetes e pressão, recebeu substituição total da dieta por fórmula (cerca de 825–853 kcal/dia) por 3 a 5 meses, reintrodução gradual de alimentos e apoio estruturado para manter o peso.",
+      "achados": [
+        "Em 12 meses, 46% do grupo intervenção estava em remissão do diabetes, contra 4% do grupo controle.",
+        "Perda de 15 kg ou mais ocorreu em 24% do grupo intervenção e em nenhum participante do controle.",
+        "A chance de remissão aumentou com a quantidade de peso perdido."
+      ],
+      "limitacoes": [
+        "Estudo aberto (participantes e equipe sabiam o grupo).",
+        "Incluiu apenas pessoas com diagnóstico recente e sem insulina; a população era majoritariamente branca e do Reino Unido.",
+        "Dieta de muito baixa caloria com fórmula exige acompanhamento clínico e não se aplica a qualquer paciente."
+      ],
+      "aplicacoes": [
+        "Embasa a conversa sobre perda de peso significativa como estratégia de remissão no diabetes tipo 2 recente, sempre em conjunto com a equipe médica.",
+        "Reforça a importância do acompanhamento estruturado na fase de manutenção do peso."
+      ],
+      "tags": ["diabetes", "remissão", "perda de peso", "dieta de muito baixa caloria", "atenção primária"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "predimed-2018",
+      "tituloOriginal": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts",
+      "tituloPT": "Prevenção primária de doença cardiovascular com dieta mediterrânea suplementada com azeite extravirgem ou oleaginosas",
+      "autores": "Estruch R, Ros E, Salas-Salvadó J, et al.; PREDIMED Study Investigators",
+      "revista": "New England Journal of Medicine",
+      "publicadoEm": "2018-06",
+      "citacao": "N Engl J Med. 2018;378(25):e34",
+      "doi": "10.1056/NEJMoa1800389",
+      "area": "clinica",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Ensaio multicêntrico na Espanha com 7.447 pessoas de 55 a 80 anos com alto risco cardiovascular, sem doença cardiovascular prévia. Três grupos: dieta mediterrânea com azeite extravirgem, dieta mediterrânea com oleaginosas e orientação para dieta com redução de gordura (controle). Esta é a versão republicada em 2018, após a identificação de irregularidades na randomização de parte dos participantes da publicação original de 2013.",
+      "achados": [
+        "O desfecho principal (infarto, AVC ou morte cardiovascular) foi menor nos dois grupos de dieta mediterrânea do que no controle: HR 0,69 (IC 95% 0,53–0,91) com azeite e HR 0,72 (IC 95% 0,54–0,95) com oleaginosas.",
+        "Os resultados se mantiveram nas análises que excluíram os participantes com randomização irregular."
+      ],
+      "limitacoes": [
+        "Irregularidades de randomização levaram à retratação e republicação do artigo original.",
+        "O grupo controle reduziu pouco a ingestão de gordura, então a comparação é com uma dieta habitual pouco modificada.",
+        "População espanhola de alto risco; a generalização para outras populações deve ser cautelosa."
+      ],
+      "aplicacoes": [
+        "Apoia o uso do padrão alimentar mediterrâneo, com azeite extravirgem e oleaginosas, na prevenção cardiovascular de pessoas de alto risco.",
+        "Útil para discutir padrões alimentares em vez de nutrientes isolados."
+      ],
+      "tags": ["dieta mediterrânea", "cardiovascular", "azeite", "oleaginosas", "prevenção"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "morton-2018",
+      "tituloOriginal": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "tituloPT": "Revisão sistemática, metanálise e metarregressão do efeito da suplementação de proteína sobre os ganhos de massa muscular e força com treino resistido em adultos saudáveis",
+      "autores": "Morton RW, Murphy KT, McKellar SR, et al.",
+      "revista": "British Journal of Sports Medicine",
+      "publicadoEm": "2018-03",
+      "citacao": "Br J Sports Med. 2018;52(6):376-384",
+      "doi": "10.1136/bjsports-2017-097608",
+      "area": "esportiva",
+      "desenho": "rs-ma",
+      "situacao": "publicado",
+      "resumo": "Metanálise de 49 ensaios randomizados (1.863 participantes) com treino resistido de pelo menos 6 semanas e suplementação de proteína.",
+      "achados": [
+        "A suplementação aumentou a força (1RM: +2,49 kg) e a massa livre de gordura (+0,30 kg) em comparação ao controle.",
+        "Acima de uma ingestão total de proteína de cerca de 1,6 g/kg/dia (ponto de corte estimado em 1,62 g/kg/dia), não houve ganho adicional de massa livre de gordura.",
+        "O efeito foi menor com o aumento da idade e maior em pessoas já treinadas."
+      ],
+      "limitacoes": [
+        "O ponto de corte de 1,62 g/kg/dia se refere à massa livre de gordura, não à força, e tem intervalo de confiança amplo.",
+        "Os ganhos médios são modestos; o treino é o principal estímulo."
+      ],
+      "aplicacoes": [
+        "Embasa metas de proteína total por volta de 1,6 g/kg/dia para quem busca hipertrofia com treino resistido.",
+        "Mostra que o suplemento só é útil se a dieta não atingir a meta de proteína."
+      ],
+      "tags": ["proteína", "hipertrofia", "treino resistido", "suplementação", "whey"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "reds-ioc-2023",
+      "tituloOriginal": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "tituloPT": "Consenso de 2023 do Comitê Olímpico Internacional (COI) sobre Deficiência Energética Relativa no Esporte (REDs)",
+      "autores": "Mountjoy M, Ackerman KE, Bailey DM, et al.",
+      "revista": "British Journal of Sports Medicine",
+      "publicadoEm": "2023-09",
+      "citacao": "Br J Sports Med. 2023;57(17):1073-1097",
+      "doi": "10.1136/bjsports-2023-106994",
+      "area": "esportiva",
+      "desenho": "diretriz",
+      "situacao": "publicado",
+      "resumo": "Atualização do consenso do COI sobre REDs, síndrome causada pela baixa disponibilidade de energia que afeta a saúde e o desempenho de atletas de todos os sexos. Revisa a literatura publicada desde o consenso de 2018, com mais de 170 novos estudos.",
+      "achados": [
+        "Apresenta modelos conceituais atualizados de saúde e desempenho e um novo modelo fisiológico.",
+        "Propõe a ferramenta de avaliação clínica REDs CAT2 para detecção e diagnóstico.",
+        "Destaca que a baixa disponibilidade de energia e de carboidrato deve ser descartada antes de diagnosticar síndrome de overtraining."
+      ],
+      "limitacoes": [
+        "Consenso de especialistas: parte das recomendações se apoia em evidência limitada.",
+        "As estimativas de prevalência variam muito entre estudos e modalidades."
+      ],
+      "aplicacoes": [
+        "Investigar baixa disponibilidade de energia em atletas com alterações menstruais, lesões ósseas de repetição ou queda de desempenho.",
+        "Trabalhar em equipe multiprofissional (médico, nutricionista, psicólogo, treinador)."
+      ],
+      "tags": ["REDs", "RED-S", "disponibilidade energética", "atleta", "tríade da mulher atleta"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "linardon-2021",
+      "tituloOriginal": "Intuitive eating and its psychological correlates: A meta-analysis",
+      "tituloPT": "Comer intuitivo e seus correlatos psicológicos: uma metanálise",
+      "autores": "Linardon J, Tylka TL, Fuller-Tyszkiewicz M.",
+      "revista": "International Journal of Eating Disorders",
+      "publicadoEm": "2021-07",
+      "citacao": "Int J Eat Disord. 2021;54(7):1073-1098",
+      "doi": "10.1002/eat.23509",
+      "area": "comportamento",
+      "desenho": "rs-ma",
+      "situacao": "publicado",
+      "resumo": "Metanálise de 97 estudos, em sua maioria transversais, sobre a relação entre comer intuitivo e indicadores psicológicos. Também testou o Modelo de Aceitação do Comer Intuitivo com análises de caminhos.",
+      "achados": [
+        "O comer intuitivo se associou positivamente a imagem corporal, autoestima e bem-estar (correlações de cerca de 0,20 a 0,58).",
+        "Homens apresentaram escores de comer intuitivo maiores que mulheres.",
+        "As análises de caminhos apoiaram o Modelo de Aceitação do Comer Intuitivo."
+      ],
+      "limitacoes": [
+        "A maioria dos estudos é transversal: não permite concluir causa e efeito.",
+        "Os autores pedem estudos prospectivos e experimentais."
+      ],
+      "aplicacoes": [
+        "Apoia abordagens que trabalham sinais de fome e saciedade e a relação com o corpo, sem prometer efeito causal.",
+        "Útil para discutir objetivos de cuidado além do peso."
+      ],
+      "tags": ["comer intuitivo", "imagem corporal", "comportamento alimentar", "bem-estar"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "pcos-guideline-2023",
+      "tituloOriginal": "Recommendations From the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+      "tituloPT": "Recomendações da Diretriz Internacional Baseada em Evidências de 2023 para Avaliação e Manejo da Síndrome dos Ovários Policísticos",
+      "autores": "Teede HJ, Tay CT, Laven JJE, et al.",
+      "revista": "Journal of Clinical Endocrinology & Metabolism",
+      "publicadoEm": "2023-09",
+      "citacao": "J Clin Endocrinol Metab. 2023;108(10):2447-2469",
+      "doi": "10.1210/clinem/dgad463",
+      "area": "mulher",
+      "desenho": "diretriz",
+      "situacao": "publicado",
+      "resumo": "Diretriz internacional sobre diagnóstico e manejo da SOP, publicada ao mesmo tempo em outras revistas (Human Reproduction e European Journal of Endocrinology). Reúne 77 recomendações baseadas em evidências, 54 recomendações de consenso e 123 pontos de prática.",
+      "achados": [
+        "Simplifica o algoritmo diagnóstico e permite usar o hormônio antimülleriano como alternativa ao ultrassom em adultas.",
+        "Recomenda estilo de vida saudável (alimentação e atividade física) para todas as pessoas com SOP.",
+        "Não identifica um tipo específico de dieta superior a outro com a mesma energia; orienta considerar preferências individuais e evitar estigma de peso."
+      ],
+      "limitacoes": [
+        "Os próprios autores classificam a evidência como de qualidade geralmente baixa a moderada."
+      ],
+      "aplicacoes": [
+        "Embasa um plano alimentar individualizado, sem dieta \"específica para SOP\".",
+        "Lembra de rastrear saúde metabólica e emocional e de usar linguagem sem estigma."
+      ],
+      "tags": ["SOP", "síndrome dos ovários policísticos", "saúde da mulher", "diretriz", "resistência à insulina"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "leap-2015",
+      "tituloOriginal": "Randomized Trial of Peanut Consumption in Infants at Risk for Peanut Allergy",
+      "tituloPT": "Ensaio randomizado de consumo de amendoim em lactentes com risco de alergia ao amendoim (LEAP)",
+      "autores": "Du Toit G, Roberts G, Sayre PH, et al.; LEAP Study Team",
+      "revista": "New England Journal of Medicine",
+      "publicadoEm": "2015-02",
+      "citacao": "N Engl J Med. 2015;372(9):803-813",
+      "doi": "10.1056/NEJMoa1414850",
+      "area": "materno-infantil",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "640 lactentes de 4 a 11 meses com eczema grave, alergia a ovo ou ambos foram randomizados para consumir ou evitar amendoim até os 60 meses de idade.",
+      "achados": [
+        "Entre os que tinham teste cutâneo negativo no início, a alergia ao amendoim aos 60 meses foi de 13,7% no grupo que evitou e de 1,9% no grupo que consumiu.",
+        "Entre os que tinham teste cutâneo positivo, foi de 35,3% no grupo que evitou e de 10,6% no grupo que consumiu."
+      ],
+      "limitacoes": [
+        "População de alto risco, no Reino Unido; os resultados não se aplicam automaticamente a todos os lactentes.",
+        "A introdução em bebês de alto risco foi feita após avaliação especializada."
+      ],
+      "aplicacoes": [
+        "Embasou a mudança de recomendações: não adiar a introdução de alimentos alergênicos, com avaliação médica prévia nos bebês de alto risco.",
+        "Útil na orientação da introdução alimentar junto à equipe pediátrica."
+      ],
+      "tags": ["alergia alimentar", "amendoim", "introdução alimentar", "lactente"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "victora-2016",
+      "tituloOriginal": "Breastfeeding in the 21st century: epidemiology, mechanisms, and lifelong effect",
+      "tituloPT": "Amamentação no século XXI: epidemiologia, mecanismos e efeitos ao longo da vida",
+      "autores": "Victora CG, Bahl R, Barros AJD, et al.; Lancet Breastfeeding Series Group",
+      "revista": "The Lancet",
+      "publicadoEm": "2016-01",
+      "citacao": "Lancet. 2016;387(10017):475-490",
+      "doi": "10.1016/S0140-6736(15)01024-7",
+      "area": "materno-infantil",
+      "desenho": "rs-ma",
+      "situacao": "publicado",
+      "resumo": "Artigo da série do Lancet sobre amamentação, liderado por pesquisador brasileiro. Reúne revisões sistemáticas e metanálises sobre prevalência e efeitos da amamentação para crianças e mulheres.",
+      "achados": [
+        "A amamentação protege contra infecções e má oclusão dentária e se associa a maior desempenho em testes de inteligência.",
+        "Há indícios de redução de sobrepeso e diabetes na criança; nas mulheres, de câncer de mama.",
+        "Os autores estimam que ampliar a amamentação poderia evitar cerca de 823 mil mortes de crianças menores de 5 anos e 20 mil mortes por câncer de mama por ano."
+      ],
+      "limitacoes": [
+        "Grande parte da evidência é observacional e sujeita a confusão residual.",
+        "As estimativas de mortes evitadas vêm de modelagem."
+      ],
+      "aplicacoes": [
+        "Embasa a promoção, a proteção e o apoio à amamentação no atendimento materno-infantil."
+      ],
+      "tags": ["amamentação", "aleitamento materno", "saúde infantil", "Lancet"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "wastyk-2021",
+      "tituloOriginal": "Gut-microbiota-targeted diets modulate human immune status",
+      "tituloPT": "Dietas voltadas à microbiota intestinal modulam o estado imunológico humano",
+      "autores": "Wastyk HC, Fragiadakis GK, Perelman D, et al.",
+      "revista": "Cell",
+      "publicadoEm": "2021-08",
+      "citacao": "Cell. 2021;184(16):4137-4153.e14",
+      "doi": "10.1016/j.cell.2021.06.019",
+      "area": "intestinal",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Estudo randomizado de 17 semanas com adultos saudáveis (18 por grupo) comparando uma dieta rica em alimentos fermentados e outra rica em fibras, com análise de microbiota e perfil imunológico.",
+      "achados": [
+        "A dieta com alimentos fermentados aumentou de forma progressiva a diversidade da microbiota e reduziu marcadores inflamatórios.",
+        "A dieta rica em fibras aumentou enzimas microbianas que degradam carboidratos, mas não alterou a diversidade da microbiota.",
+        "O desfecho principal (escore de resposta de citocinas) não mudou."
+      ],
+      "limitacoes": [
+        "Amostra pequena e curta duração: é um estudo de prova de conceito.",
+        "Adultos saudáveis; não se sabe se o efeito se repete em pessoas com doenças."
+      ],
+      "aplicacoes": [
+        "Hipótese a acompanhar: incluir alimentos fermentados pode influenciar a microbiota. Ainda não é base para prometer efeito anti-inflamatório."
+      ],
+      "tags": ["microbiota", "fermentados", "fibras", "inflamação", "intestino"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "protage-2013",
+      "tituloOriginal": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group",
+      "tituloPT": "Recomendações baseadas em evidências para a ingestão ideal de proteína em pessoas idosas: documento de posicionamento do grupo PROT-AGE",
+      "autores": "Bauer J, Biolo G, Cederholm T, et al.",
+      "revista": "Journal of the American Medical Directors Association",
+      "publicadoEm": "2013-08",
+      "citacao": "J Am Med Dir Assoc. 2013;14(8):542-559",
+      "doi": "10.1016/j.jamda.2013.05.021",
+      "area": "envelhecimento",
+      "desenho": "diretriz",
+      "situacao": "publicado",
+      "resumo": "Posicionamento de especialistas sobre a ingestão de proteína em pessoas com mais de 65 anos, para preservar massa muscular e funcionalidade.",
+      "achados": [
+        "Recomenda 1,0 a 1,2 g/kg/dia de proteína para idosos saudáveis.",
+        "Para idosos com doença aguda ou crônica, 1,2 a 1,5 g/kg/dia; em doença grave ou desnutrição, pode chegar a 2,0 g/kg/dia.",
+        "Exceção: doença renal grave (TFG abaixo de 30 mL/min/1,73 m²) sem diálise exige restrição."
+      ],
+      "limitacoes": [
+        "Documento de consenso de 2013; parte das recomendações se baseia em evidência limitada e deve ser comparada com diretrizes mais recentes (ex.: ESPEN)."
+      ],
+      "aplicacoes": [
+        "Ponto de partida para definir metas de proteína em idosos, ajustadas à função renal e ao quadro clínico."
+      ],
+      "tags": ["idosos", "proteína", "sarcopenia", "envelhecimento"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "hall-2019",
+      "tituloOriginal": "Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled Trial of Ad Libitum Food Intake",
+      "tituloPT": "Dietas ultraprocessadas causam ingestão calórica excessiva e ganho de peso: ensaio randomizado com pacientes internados e ingestão à vontade",
+      "autores": "Hall KD, Ayuketah A, Brychta R, et al.",
+      "revista": "Cell Metabolism",
+      "publicadoEm": "2019-07",
+      "citacao": "Cell Metab. 2019;30(1):67-77.e3",
+      "doi": "10.1016/j.cmet.2019.05.008",
+      "area": "emagrecimento",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "20 adultos internados receberam, por 2 semanas cada, uma dieta ultraprocessada e uma dieta não processada (desenho cruzado), podendo comer à vontade. As refeições oferecidas tinham calorias, açúcar, gordura, fibra e macronutrientes semelhantes.",
+      "achados": [
+        "Na dieta ultraprocessada, os participantes comeram cerca de 500 kcal/dia a mais.",
+        "Ganharam em média 0,9 kg na fase ultraprocessada e perderam 0,9 kg na fase não processada.",
+        "Comeram mais rápido na dieta ultraprocessada."
+      ],
+      "limitacoes": [
+        "Amostra pequena, curta duração e ambiente de internação, diferente da vida real.",
+        "Não identifica qual característica dos ultraprocessados explica o efeito."
+      ],
+      "aplicacoes": [
+        "Embasa a orientação de priorizar alimentos in natura e minimamente processados, em linha com o Guia Alimentar brasileiro."
+      ],
+      "tags": ["ultraprocessados", "NOVA", "ingestão calórica", "ganho de peso"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "step1-2021",
+      "tituloOriginal": "Once-Weekly Semaglutide in Adults with Overweight or Obesity",
+      "tituloPT": "Semaglutida uma vez por semana em adultos com sobrepeso ou obesidade (STEP 1)",
+      "autores": "Wilding JPH, Batterham RL, Calanna S, et al.; STEP 1 Study Group",
+      "revista": "New England Journal of Medicine",
+      "publicadoEm": "2021-03",
+      "citacao": "N Engl J Med. 2021;384(11):989-1002",
+      "doi": "10.1056/NEJMoa2032183",
+      "area": "emagrecimento",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Ensaio com 1.961 adultos com IMC ≥ 30 kg/m² (ou ≥ 27 com comorbidade) e sem diabetes. Semaglutida 2,4 mg por semana ou placebo, ambos com intervenção de estilo de vida, por 68 semanas.",
+      "achados": [
+        "Perda média de peso de 14,9% com semaglutida e de 2,4% com placebo.",
+        "Eventos adversos gastrointestinais (náusea, diarreia, vômitos, constipação) foram mais frequentes com semaglutida, em geral leves a moderados."
+      ],
+      "limitacoes": [
+        "Financiado pelo fabricante do medicamento.",
+        "Na extensão do estudo, houve reganho de peso após a suspensão do medicamento (Wilding JPH et al. Diabetes Obes Metab. 2022;24(8):1553-1564)."
+      ],
+      "aplicacoes": [
+        "A prescrição do medicamento é médica. O papel da nutrição é cuidar da qualidade da dieta, da ingestão de proteína, dos sintomas gastrointestinais e dos hábitos que ajudam a manter o resultado."
+      ],
+      "tags": ["obesidade", "semaglutida", "GLP-1", "emagrecimento"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "lane-2024",
+      "tituloOriginal": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses",
+      "tituloPT": "Exposição a alimentos ultraprocessados e desfechos adversos de saúde: revisão guarda-chuva de metanálises epidemiológicas",
+      "autores": "Lane MM, Gamage E, Du S, et al.",
+      "revista": "BMJ",
+      "publicadoEm": "2024-02",
+      "citacao": "BMJ. 2024;384:e077310",
+      "doi": "10.1136/bmj-2023-077310",
+      "area": "saude-publica",
+      "desenho": "umbrella",
+      "situacao": "publicado",
+      "resumo": "Revisão que reuniu 45 metanálises de 14 artigos de revisão, somando cerca de 10 milhões de participantes, sobre a relação entre consumo de ultraprocessados e 45 desfechos de saúde.",
+      "achados": [
+        "Encontrou associação direta entre maior consumo de ultraprocessados e 32 dos desfechos avaliados (71%), incluindo mortalidade, câncer e saúde mental, cardiovascular e metabólica.",
+        "Evidência classificada como convincente para mortalidade cardiovascular, ansiedade e transtornos mentais comuns e diabetes tipo 2."
+      ],
+      "limitacoes": [
+        "Estudos observacionais: mostram associação, não causa.",
+        "Diferenças entre os estudos na forma de medir o consumo; evidência ainda limitada para alguns desfechos."
+      ],
+      "aplicacoes": [
+        "Reforça políticas e orientações para reduzir ultraprocessados, como as do Guia Alimentar para a População Brasileira."
+      ],
+      "tags": ["ultraprocessados", "NOVA", "saúde pública", "mortalidade", "revisão guarda-chuva"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    },
+    {
+      "id": "gbd-dieta-2019",
+      "tituloOriginal": "Health effects of dietary risks in 195 countries, 1990–2017: a systematic analysis for the Global Burden of Disease Study 2017",
+      "tituloPT": "Efeitos dos riscos alimentares sobre a saúde em 195 países, 1990–2017: análise sistemática do Global Burden of Disease 2017",
+      "autores": "GBD 2017 Diet Collaborators",
+      "revista": "The Lancet",
+      "publicadoEm": "2019-05",
+      "citacao": "Lancet. 2019;393(10184):1958-1972",
+      "doi": "10.1016/S0140-6736(19)30041-8",
+      "area": "saude-publica",
+      "desenho": "modelagem",
+      "situacao": "publicado",
+      "resumo": "Estimativa do impacto de 15 riscos alimentares sobre mortes e anos de vida perdidos por doenças crônicas em 195 países.",
+      "achados": [
+        "Em 2017, cerca de 11 milhões de mortes e 255 milhões de anos de vida ajustados por incapacidade foram atribuídos a riscos alimentares.",
+        "Os principais riscos foram alto consumo de sódio, baixo consumo de grãos integrais e baixo consumo de frutas."
+      ],
+      "limitacoes": [
+        "Resultados de modelagem, que dependem da qualidade dos dados de consumo de cada país e das estimativas de risco usadas."
+      ],
+      "aplicacoes": [
+        "Ajuda a priorizar mensagens de saúde pública: aumentar integrais e frutas e reduzir sódio."
+      ],
+      "tags": ["carga de doença", "GBD", "sódio", "grãos integrais", "frutas", "saúde pública"],
+      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "adicionadoEm": "2026-12-21",
+      "verificadoEm": "2026-12-21"
+    }
+  ]
+}

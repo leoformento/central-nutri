@@ -4,7 +4,7 @@ export type ViewId =
 
 export type TipoItem =
   | 'conteudo' | 'exame' | 'calculadora' | 'trilha' | 'aula' | 'caso'
-  | 'modelo' | 'checklist' | 'ferramenta' | 'material' | 'evento'
+  | 'modelo' | 'checklist' | 'ferramenta' | 'material' | 'evento' | 'artigo' | 'consulta'
 
 export interface Revisao {
   /** data do rascunho/revisão (AAAA-MM-DD) */

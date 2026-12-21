@@ -4,6 +4,9 @@ import { TRILHAS, TODAS_AULAS } from './academy'
 import { CASOS } from './casos'
 import { ROTEIROS } from './modelos'
 import { EVENTOS } from './eventos'
+import { ARTIGOS } from './artigos'
+import { CONSULTA } from './consulta'
+import { AREAS } from '../lib/biblioteca'
 import type { ItemCatalogo, TipoItem, ViewId } from './types'
 
 export const CALCULADORAS = [
@@ -39,6 +42,8 @@ export const ROTULO_TIPO: Record<TipoItem, string> = {
   ferramenta: 'Ferramentas',
   material: 'Materiais',
   evento: 'Eventos',
+  artigo: 'Artigos científicos',
+  consulta: 'Consulta rápida',
 }
 
 export const CATALOGO: ItemCatalogo[] = [
@@ -49,6 +54,8 @@ export const CATALOGO: ItemCatalogo[] = [
   ...TRILHAS.map(t => ({ id: 'tr-' + t.id, tipo: 'trilha' as const, titulo: t.titulo, resumo: t.descricao, categoria: 'Nutri Academy', view: 'academy' as ViewId, param: 'tr-' + t.id })),
   ...TODAS_AULAS.map(au => ({ id: 'au-' + au.id, tipo: 'aula' as const, titulo: au.titulo, resumo: au.resumo, categoria: au.trilha, view: 'academy' as ViewId, param: 'au-' + au.id })),
   ...CASOS.map(c => ({ id: c.id, tipo: 'caso' as const, titulo: c.titulo, resumo: `${c.area} · ${c.nivel}. ${c.objetivo}`, categoria: 'Casos clínicos', view: 'academy' as ViewId, param: c.id })),
+  ...ARTIGOS.map(a => ({ id: 'art-' + a.id, tipo: 'artigo' as const, titulo: a.tituloPT, resumo: `${a.revista} · ${a.tituloOriginal} · ${a.tags.join(' ')}`, categoria: AREAS[a.area], view: 'biblioteca' as ViewId, param: 'art-' + a.id })),
+  ...CONSULTA.map(m => ({ id: m.id, tipo: 'consulta' as const, titulo: m.titulo, resumo: m.resumo + ' ' + m.tags.join(' '), categoria: m.categoria, view: 'biblioteca' as ViewId, param: m.id })),
   ...EVENTOS.map(e => ({ id: 'ev-' + e.id, tipo: 'evento' as const, titulo: e.nome, resumo: `${e.cidade}/${e.uf} · ${e.areas.join(', ')} · ${e.dataInicio.split('-').reverse().join('/')}`, categoria: 'Eventos da Nutrição', view: 'eventos' as ViewId, param: 'ev-' + e.id })),
   ...ROTEIROS.map(m => ({ id: m.id, tipo: 'material' as const, titulo: m.titulo, resumo: m.descricao, categoria: 'Studio Criativo', view: 'studio' as ViewId, param: m.id })),
 ]

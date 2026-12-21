@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { AppProvider, useApp } from './store/AppContext'
 import { Layout } from './components/Layout'
 import Dashboard from './pages/Dashboard'
+import { AvisosBiblioteca } from './components/AvisosBiblioteca'
 
 // Code-splitting por módulo: cada área carrega sob demanda.
 const Clinica = lazy(() => import('./pages/Clinica'))
@@ -31,6 +32,7 @@ function Rotas() {
 export default function App() {
   return (
     <AppProvider>
+      <AvisosBiblioteca />
       <Layout><Rotas /></Layout>
     </AppProvider>
   )

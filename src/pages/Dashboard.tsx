@@ -1,4 +1,4 @@
-import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList, CalendarDays, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
+import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList, CalendarDays, Library, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { GlobalSearch, useAbrirItem } from '../components/GlobalSearch'
 import { Badge, Card, Folha, ProgressBar, SectionTitle, Button } from '../components/ui'
@@ -17,6 +17,7 @@ type Pastel = keyof typeof PASTEL
 
 const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethoscope; tom: Pastel }[] = [
   { id: 'clinica', titulo: 'Central Clínica', texto: 'Interpretação de exames, condutas, estudos e biblioteca clínica.', icon: Stethoscope, tom: 'verde' },
+  { id: 'biblioteca', titulo: 'Biblioteca científica', texto: 'Artigos comentados por área e consulta rápida: DRIs, interações, diretrizes, legislação.', icon: Library, tom: 'azul' },
   { id: 'calculadoras', titulo: 'Calculadoras', texto: 'Ferramentas nutricionais, fórmulas e resultados explicados.', icon: Calculator, tom: 'amarelo' },
   { id: 'academy', titulo: 'Nutri Academy', texto: 'Trilhas de aprendizagem, quizzes e casos clínicos interativos.', icon: GraduationCap, tom: 'rosa' },
   { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, tom: 'azul' },
@@ -26,6 +27,7 @@ const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethos
 ]
 
 const NOVIDADES = [
+  { titulo: 'Biblioteca científica e técnica', texto: 'Artigos por área e materiais de consulta rápida com fontes.', view: 'biblioteca' as ViewId, param: 'cientifica' },
   { titulo: 'Calendário de eventos', texto: 'Congressos de Nutrição de 2027, com filtros e Google Agenda.', view: 'eventos' as ViewId, param: undefined },
   { titulo: 'Simulador de precificação', texto: 'Descubra o preço médio da sua consulta.', view: 'carreira' as ViewId, param: 'precificacao' },
   { titulo: '3 casos clínicos fictícios', texto: 'Treine raciocínio clínico com feedback.', view: 'academy' as ViewId, param: 'casos' },
@@ -87,7 +89,7 @@ export default function Dashboard() {
       {/* Módulos */}
       <section>
         <h2 className="mb-5 text-[34px] leading-tight font-medium sm:text-[40px]">Seu ecossistema</h2>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {MODULOS.map((m, i) => {
             const Icon = m.icon
             const c = PASTEL[m.tom]
@@ -96,7 +98,7 @@ export default function Dashboard() {
                 key={m.id}
                 type="button"
                 onClick={() => navigate(m.id)}
-                className={`group relative flex min-h-[250px] ${i === MODULOS.length - 1 && MODULOS.length % 3 === 1 ? 'sm:col-span-2 xl:col-span-3' : ''} flex-col items-start overflow-hidden rounded-[28px] border p-7 text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer fade-in`}
+                className={`group relative flex min-h-[250px] flex-col items-start overflow-hidden rounded-[28px] border p-7 text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer fade-in`}
                 style={{ animationDelay: `${i * 40}ms`, background: c.bg, borderColor: c.borda }}
               >
                 <Icon aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 size-40 opacity-[.12] transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color: c.cor }} strokeWidth={1.2} />

@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react'
-import { Library, Heart, ArrowUpRight, Clock } from 'lucide-react'
+import { Library, Heart, ArrowUpRight, Clock, FlaskConical, BookOpenCheck, LayoutGrid } from 'lucide-react'
+import { Cientifica, ConsultaRapida } from './BibliotecaCientifica'
 import { useApp } from '../store/AppContext'
 import { CATALOGO, ROTULO_TIPO, porId } from '../data/catalogo'
 import { useAbrirItem } from '../components/GlobalSearch'
 import { normalizar, tempoRelativo } from '../lib/format'
 import { storage } from '../lib/storage'
 import type { ItemCatalogo, TipoItem } from '../data/types'
-import { Badge, Button, Card, cx, FavButton, PageHeader, SectionTitle, Vazio } from '../components/ui'
+import { Badge, Button, Card, cx, FavButton, PageHeader, SectionTitle, Tabs, Vazio } from '../components/ui'
 
-const TOM: Partial<Record<TipoItem, 'salvia' | 'rosa' | 'manteiga' | 'cinza'>> = { calculadora: 'manteiga', exame: 'manteiga', caso: 'rosa', trilha: 'rosa', aula: 'rosa', conteudo: 'salvia', ferramenta: 'salvia', evento: 'rosa' }
+const TOM: Partial<Record<TipoItem, 'salvia' | 'rosa' | 'manteiga' | 'cinza'>> = { calculadora: 'manteiga', exame: 'manteiga', caso: 'rosa', trilha: 'rosa', aula: 'rosa', conteudo: 'salvia', ferramenta: 'salvia', evento: 'rosa', artigo: 'salvia', consulta: 'manteiga' }
 
 export function ItemCard({ i, extra }: { i: ItemCatalogo; extra?: string }) {
   const abrir = useAbrirItem()
@@ -30,9 +31,35 @@ export function ItemCard({ i, extra }: { i: ItemCatalogo; extra?: string }) {
   )
 }
 
-const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'material', 'evento']
+const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'material', 'evento', 'artigo', 'consulta']
+
+type Aba = 'cientifica' | 'consulta' | 'acervo'
+function abaInicial(param?: string): Aba {
+  if (!param) return 'cientifica'
+  if (param.startsWith('art-') || param === 'cientifica') return 'cientifica'
+  if (param.startsWith('cr-') || param === 'consulta') return 'consulta'
+  return param === 'acervo' ? 'acervo' : 'cientifica'
+}
 
 export default function Biblioteca() {
+  const { param } = useApp()
+  const [aba, setAba] = useState<Aba>(() => abaInicial(param))
+  return (
+    <div className="space-y-7">
+      <PageHeader titulo="Biblioteca científica e técnica" subtitulo="Ciência atualizada e materiais de consulta rápida, com fontes, referências e data de atualização, para estudar, consultar e embasar decisões." icon={<Library className="size-6" />} tom="salvia" />
+      <Tabs<Aba> tabs={[
+        { id: 'cientifica', label: 'Biblioteca científica', icon: <FlaskConical className="size-4" /> },
+        { id: 'consulta', label: 'Consulta rápida', icon: <BookOpenCheck className="size-4" /> },
+        { id: 'acervo', label: 'Todo o acervo', icon: <LayoutGrid className="size-4" /> },
+      ]} ativo={aba} onChange={setAba} />
+      {aba === 'cientifica' && <Cientifica inicial={param} />}
+      {aba === 'consulta' && <ConsultaRapida inicial={param} />}
+      {aba === 'acervo' && <Acervo />}
+    </div>
+  )
+}
+
+function Acervo() {
   const { recentes, isFav } = useApp()
   const [q, setQ] = useState('')
   const [tipos, setTipos] = useState<TipoItem[]>([])
@@ -50,7 +77,7 @@ export default function Biblioteca() {
   const filtros = tipos.length + (cat ? 1 : 0) + (soFav ? 1 : 0) + (q ? 1 : 0)
   return (
     <div className="space-y-8">
-      <PageHeader titulo="Biblioteca" subtitulo={`Todos os ${CATALOGO.length} materiais da plataforma em um só lugar: conteúdos, exames, ferramentas, aulas, casos e modelos.`} icon={<Library className="size-6" />} tom="salvia" />
+      <p className="text-grafite-2">Todos os <span className="num">{CATALOGO.length}</span> materiais da plataforma em um só lugar: conteúdos, exames, ferramentas, aulas, casos, eventos e a biblioteca científica.</p>
       {rec.length > 0 && (
         <section>
           <SectionTitle><span className="flex items-center gap-2"><Clock className="size-5 text-oliva" />Vistos recentemente</span></SectionTitle>

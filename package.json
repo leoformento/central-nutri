@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "eventos:validar": "vitest run src/lib/eventos.test.ts"
+    "eventos:validar": "vitest run src/lib/eventos.test.ts",
+    "biblioteca:validar": "vitest run src/lib/biblioteca.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.93.0",

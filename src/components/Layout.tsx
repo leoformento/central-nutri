@@ -13,13 +13,13 @@ import { cx, IconButton } from './ui'
 export const NAV: { id: ViewId; label: string; icon: typeof Home; grupo: 1 | 2 }[] = [
   { id: 'inicio', label: 'Início', icon: Home, grupo: 1 },
   { id: 'clinica', label: 'Central Clínica', icon: Stethoscope, grupo: 1 },
+  { id: 'biblioteca', label: 'Biblioteca', icon: Library, grupo: 1 },
   { id: 'calculadoras', label: 'Calculadoras', icon: Calculator, grupo: 1 },
   { id: 'academy', label: 'Nutri Academy', icon: GraduationCap, grupo: 1 },
   { id: 'carreira', label: 'Minha Carreira', icon: BriefcaseBusiness, grupo: 1 },
   { id: 'studio', label: 'Studio Criativo', icon: Palette, grupo: 1 },
   { id: 'consultorio', label: 'Meu Consultório', icon: ClipboardList, grupo: 1 },
   { id: 'eventos', label: 'Eventos', icon: CalendarDays, grupo: 1 },
-  { id: 'biblioteca', label: 'Biblioteca', icon: Library, grupo: 2 },
   { id: 'favoritos', label: 'Favoritos', icon: Heart, grupo: 2 },
   { id: 'perfil', label: 'Meu Perfil', icon: UserRound, grupo: 2 },
 ]
