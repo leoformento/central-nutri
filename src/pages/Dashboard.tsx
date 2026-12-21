@@ -1,4 +1,4 @@
-import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
+import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList, CalendarDays, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { GlobalSearch, useAbrirItem } from '../components/GlobalSearch'
 import { Badge, Card, Folha, ProgressBar, SectionTitle, Button } from '../components/ui'
@@ -22,9 +22,11 @@ const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethos
   { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, tom: 'azul' },
   { id: 'studio', titulo: 'Studio Criativo', texto: 'Templates, calendário editorial e conteúdos editáveis.', icon: Palette, tom: 'rosa' },
   { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Agenda de atendimentos e checklist do dia.', icon: ClipboardList, tom: 'verde' },
+  { id: 'eventos', titulo: 'Eventos da Nutrição', texto: 'Congressos, simpósios e cursos no Brasil, com datas, valores, prazos e links oficiais.', icon: CalendarDays, tom: 'amarelo' },
 ]
 
 const NOVIDADES = [
+  { titulo: 'Calendário de eventos', texto: 'Congressos de Nutrição de 2027, com filtros e Google Agenda.', view: 'eventos' as ViewId, param: undefined },
   { titulo: 'Simulador de precificação', texto: 'Descubra o preço médio da sua consulta.', view: 'carreira' as ViewId, param: 'precificacao' },
   { titulo: '3 casos clínicos fictícios', texto: 'Treine raciocínio clínico com feedback.', view: 'academy' as ViewId, param: 'casos' },
   { titulo: 'Interpretar resultados de exames', texto: 'Digite o valor e veja se está baixo, normal ou alto.', view: 'clinica' as ViewId, param: 'interpretar' },
@@ -94,7 +96,7 @@ export default function Dashboard() {
                 key={m.id}
                 type="button"
                 onClick={() => navigate(m.id)}
-                className="group relative flex min-h-[250px] flex-col items-start overflow-hidden rounded-[28px] border p-7 text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer fade-in"
+                className={`group relative flex min-h-[250px] ${i === MODULOS.length - 1 && MODULOS.length % 3 === 1 ? 'sm:col-span-2 xl:col-span-3' : ''} flex-col items-start overflow-hidden rounded-[28px] border p-7 text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer fade-in`}
                 style={{ animationDelay: `${i * 40}ms`, background: c.bg, borderColor: c.borda }}
               >
                 <Icon aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 size-40 opacity-[.12] transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color: c.cor }} strokeWidth={1.2} />

@@ -8,7 +8,7 @@ import { storage } from '../lib/storage'
 import type { ItemCatalogo, TipoItem } from '../data/types'
 import { Badge, Button, Card, cx, FavButton, PageHeader, SectionTitle, Vazio } from '../components/ui'
 
-const TOM: Partial<Record<TipoItem, 'salvia' | 'rosa' | 'manteiga' | 'cinza'>> = { calculadora: 'manteiga', exame: 'manteiga', caso: 'rosa', trilha: 'rosa', aula: 'rosa', conteudo: 'salvia', ferramenta: 'salvia' }
+const TOM: Partial<Record<TipoItem, 'salvia' | 'rosa' | 'manteiga' | 'cinza'>> = { calculadora: 'manteiga', exame: 'manteiga', caso: 'rosa', trilha: 'rosa', aula: 'rosa', conteudo: 'salvia', ferramenta: 'salvia', evento: 'rosa' }
 
 export function ItemCard({ i, extra }: { i: ItemCatalogo; extra?: string }) {
   const abrir = useAbrirItem()
@@ -30,7 +30,7 @@ export function ItemCard({ i, extra }: { i: ItemCatalogo; extra?: string }) {
   )
 }
 
-const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'material']
+const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'material', 'evento']
 
 export default function Biblioteca() {
   const { recentes, isFav } = useApp()
@@ -85,7 +85,7 @@ export function Favoritos() {
   const grupos = TIPOS.map(t => ({ t, itens: itens.filter(i => i.tipo === t) })).filter(g => g.itens.length)
   return (
     <div className="space-y-8">
-      <PageHeader titulo="Favoritos" subtitulo="Calculadoras, conteúdos, aulas, modelos e materiais que você salvou." icon={<Heart className="size-6" />} tom="rosa" />
+      <PageHeader titulo="Favoritos" subtitulo="Calculadoras, conteúdos, aulas, eventos e materiais que você salvou." icon={<Heart className="size-6" />} tom="rosa" />
       {itens.length === 0 && ideias.length === 0 ? (
         <Vazio titulo="Você ainda não salvou nada" texto="Toque no coração em qualquer conteúdo, calculadora, aula ou modelo para guardá-lo aqui." acao={<Button onClick={() => navigate('biblioteca')}>Explorar a biblioteca</Button>} />
       ) : (

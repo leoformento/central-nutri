@@ -33,4 +33,6 @@ Para a nuvem: implementar um driver de API (ex.: Supabase/Postgres) com as mesma
 | Upload de PDFs e materiais | Armazenamento de arquivos (S3, Supabase Storage) |
 | Integração com Canva | App registrado no Canva Developers + OAuth (hoje: apenas links) |
 | Notificações reais (e-mail/push) | Serviço de e-mail e jobs agendados |
+| Atualização automática do calendário de eventos | Banco de dados (ou repositório) + rotina semanal agendada com acesso à internet. Ver `docs/AUTOMACAO-EVENTOS.md` |
+| Descontos de eventos para membros | Parcerias formais com organizadores |
 | Comunidade moderada | Backend, moderação e termos de uso |

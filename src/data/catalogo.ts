@@ -3,6 +3,7 @@ import { EXAMES } from './exames'
 import { TRILHAS, TODAS_AULAS } from './academy'
 import { CASOS } from './casos'
 import { ROTEIROS } from './modelos'
+import { EVENTOS } from './eventos'
 import type { ItemCatalogo, TipoItem, ViewId } from './types'
 
 export const CALCULADORAS = [
@@ -37,6 +38,7 @@ export const ROTULO_TIPO: Record<TipoItem, string> = {
   checklist: 'Checklists',
   ferramenta: 'Ferramentas',
   material: 'Materiais',
+  evento: 'Eventos',
 }
 
 export const CATALOGO: ItemCatalogo[] = [
@@ -47,6 +49,7 @@ export const CATALOGO: ItemCatalogo[] = [
   ...TRILHAS.map(t => ({ id: 'tr-' + t.id, tipo: 'trilha' as const, titulo: t.titulo, resumo: t.descricao, categoria: 'Nutri Academy', view: 'academy' as ViewId, param: 'tr-' + t.id })),
   ...TODAS_AULAS.map(au => ({ id: 'au-' + au.id, tipo: 'aula' as const, titulo: au.titulo, resumo: au.resumo, categoria: au.trilha, view: 'academy' as ViewId, param: 'au-' + au.id })),
   ...CASOS.map(c => ({ id: c.id, tipo: 'caso' as const, titulo: c.titulo, resumo: `${c.area} · ${c.nivel}. ${c.objetivo}`, categoria: 'Casos clínicos', view: 'academy' as ViewId, param: c.id })),
+  ...EVENTOS.map(e => ({ id: 'ev-' + e.id, tipo: 'evento' as const, titulo: e.nome, resumo: `${e.cidade}/${e.uf} · ${e.areas.join(', ')} · ${e.dataInicio.split('-').reverse().join('/')}`, categoria: 'Eventos da Nutrição', view: 'eventos' as ViewId, param: 'ev-' + e.id })),
   ...ROTEIROS.map(m => ({ id: m.id, tipo: 'material' as const, titulo: m.titulo, resumo: m.descricao, categoria: 'Studio Criativo', view: 'studio' as ViewId, param: m.id })),
 ]
 

@@ -1,10 +1,10 @@
 export type ViewId =
   | 'inicio' | 'clinica' | 'calculadoras' | 'academy' | 'carreira'
-  | 'studio' | 'consultorio' | 'biblioteca' | 'favoritos' | 'perfil'
+  | 'studio' | 'consultorio' | 'eventos' | 'biblioteca' | 'favoritos' | 'perfil'
 
 export type TipoItem =
   | 'conteudo' | 'exame' | 'calculadora' | 'trilha' | 'aula' | 'caso'
-  | 'modelo' | 'checklist' | 'ferramenta' | 'material'
+  | 'modelo' | 'checklist' | 'ferramenta' | 'material' | 'evento'
 
 export interface Revisao {
   /** data do rascunho/revisão (AAAA-MM-DD) */

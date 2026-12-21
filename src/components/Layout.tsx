@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Home, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList,
-  Library, Heart, UserRound, Bell, PanelLeftClose, PanelLeftOpen, Search, Menu, X, CheckCircle2, AlertCircle, Info,
+  Library, Heart, UserRound, Bell, CalendarDays, PanelLeftClose, PanelLeftOpen, Search, Menu, X, CheckCircle2, AlertCircle, Info,
 } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { usePersistentState } from '../lib/storage'
@@ -18,6 +18,7 @@ export const NAV: { id: ViewId; label: string; icon: typeof Home; grupo: 1 | 2 }
   { id: 'carreira', label: 'Minha Carreira', icon: BriefcaseBusiness, grupo: 1 },
   { id: 'studio', label: 'Studio Criativo', icon: Palette, grupo: 1 },
   { id: 'consultorio', label: 'Meu Consultório', icon: ClipboardList, grupo: 1 },
+  { id: 'eventos', label: 'Eventos', icon: CalendarDays, grupo: 1 },
   { id: 'biblioteca', label: 'Biblioteca', icon: Library, grupo: 2 },
   { id: 'favoritos', label: 'Favoritos', icon: Heart, grupo: 2 },
   { id: 'perfil', label: 'Meu Perfil', icon: UserRound, grupo: 2 },

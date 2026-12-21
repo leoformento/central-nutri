@@ -3,7 +3,7 @@ import { usePersistentState, uid } from '../lib/storage'
 import type { ViewId } from '../data/types'
 import { TODAS_AULAS, TRILHAS } from '../data/academy'
 
-export const VIEWS: ViewId[] = ['inicio', 'clinica', 'calculadoras', 'academy', 'carreira', 'studio', 'consultorio', 'biblioteca', 'favoritos', 'perfil']
+export const VIEWS: ViewId[] = ['inicio', 'clinica', 'calculadoras', 'academy', 'carreira', 'studio', 'consultorio', 'eventos', 'biblioteca', 'favoritos', 'perfil']
 
 export interface Perfil {
   nome: string
@@ -73,6 +73,7 @@ export const PERFIL_PADRAO: Perfil = {
 }
 
 const NOTIFS_INICIAIS: Notificacao[] = [
+  { id: 'n-eventos', titulo: 'Novo: calendário de eventos', texto: 'Congressos de Nutrição de 2027 com datas, locais e links oficiais.', ts: Date.now(), lida: false, view: 'eventos' },
   { id: 'n-boas-vindas', titulo: 'Bem-vinda à Central Nutri', texto: 'Seus dados ficam salvos neste navegador. Explore as calculadoras e as trilhas.', ts: Date.now(), lida: false, view: 'perfil' },
   { id: 'n-precificacao', titulo: 'Nova ferramenta: precificação', texto: 'Calcule o preço médio da sua consulta em Minha Carreira.', ts: Date.now() - 3600_000, lida: false, view: 'carreira', param: 'precificacao' },
   { id: 'n-casos', titulo: 'Casos clínicos fictícios', texto: 'Três casos para treinar o raciocínio clínico na Nutri Academy.', ts: Date.now() - 86400_000, lida: false, view: 'academy', param: 'casos' },

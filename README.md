@@ -8,6 +8,7 @@ Plataforma web de educação, ferramentas e organização profissional para estu
 npm install
 npm run dev      # desenvolvimento
 npm test         # testes das fórmulas (vitest)
+npm run eventos:validar  # valida src/data/eventos.json (campos e duplicatas)
 npm run build    # build de produção em dist/
 ```
 
@@ -18,6 +19,8 @@ React 19 + TypeScript (strict) + Tailwind CSS v4 + Vite. Ícones: lucide-react. 
 ```
 src/
   lib/calc.ts         fórmulas puras (energia, macros, IMC, dobras, precificação, conversões) + testes
+  lib/eventos.ts      regras do calendário de eventos (prazos, lotes, Google Agenda, duplicatas)
+  data/eventos.json   base de eventos da Nutrição (atualizada pela rotina semanal)
   lib/storage.ts      camada de persistência (driver localStorage, trocável por API)
   store/AppContext.tsx  navegação, favoritos, progresso, perfil, notificações, toasts
   data/               conteúdos (clínica, exames, trilhas, casos, modelos) + catálogo de busca
