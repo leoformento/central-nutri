@@ -1,4 +1,4 @@
-import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList, CalendarDays, Library, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
+import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, ClipboardList, CalendarDays, Library, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { GlobalSearch, useAbrirItem } from '../components/GlobalSearch'
 import { Badge, Card, Folha, ProgressBar, SectionTitle, Button } from '../components/ui'
@@ -21,7 +21,6 @@ const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethos
   { id: 'calculadoras', titulo: 'Calculadoras', texto: 'Ferramentas nutricionais, fórmulas e resultados explicados.', icon: Calculator, tom: 'amarelo' },
   { id: 'academy', titulo: 'Nutri Academy', texto: 'Trilhas de aprendizagem, quizzes e casos clínicos interativos.', icon: GraduationCap, tom: 'rosa' },
   { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, tom: 'azul' },
-  { id: 'studio', titulo: 'Studio Criativo', texto: 'Templates, calendário editorial e conteúdos editáveis.', icon: Palette, tom: 'rosa' },
   { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Agenda de atendimentos e checklist do dia.', icon: ClipboardList, tom: 'verde' },
   { id: 'eventos', titulo: 'Eventos da Nutrição', texto: 'Congressos, simpósios e cursos no Brasil, com datas, valores, prazos e links oficiais.', icon: CalendarDays, tom: 'amarelo' },
 ]
@@ -148,7 +147,7 @@ export default function Dashboard() {
         <Lista titulo="Materiais salvos" icon={<Heart className="size-[18px]" />}
           itens={salvos.map(i => ({ id: i!.id, titulo: i!.titulo, sub: ROTULO_TIPO[i!.tipo], on: () => abrir(i!) }))}
           vazio="Toque no coração de qualquer conteúdo para salvá-lo aqui."
-          rodape={favoritos.length > 4 ? <button type="button" className="text-sm font-semibold text-oliva hover:underline cursor-pointer" onClick={() => navigate('favoritos')}>Ver todos ({favoritos.length})</button> : undefined} />
+          rodape={favoritos.length > 4 ? <button type="button" className="text-sm font-semibold text-oliva hover:underline cursor-pointer" onClick={() => navigate('biblioteca', 'acervo')}>Ver todos ({favoritos.length})</button> : undefined} />
         <Lista titulo="Acessos recentes" icon={<Clock className="size-[18px]" />}
           itens={recentesItens.map(r => { const i = porId.get(r.id)!; return { id: r.id, titulo: i.titulo, sub: tempoRelativo(r.ts), on: () => abrir(i) } })}
           vazio="Seus acessos recentes aparecerão aqui." />

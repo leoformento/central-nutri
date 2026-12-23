@@ -1,6 +1,6 @@
 export type ViewId =
   | 'inicio' | 'clinica' | 'calculadoras' | 'academy' | 'carreira'
-  | 'studio' | 'consultorio' | 'eventos' | 'biblioteca' | 'favoritos' | 'perfil'
+  | 'consultorio' | 'eventos' | 'biblioteca' | 'perfil'
 
 export type TipoItem =
   | 'conteudo' | 'exame' | 'calculadora' | 'trilha' | 'aula' | 'caso'

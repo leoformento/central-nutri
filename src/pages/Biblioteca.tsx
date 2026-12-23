@@ -5,7 +5,6 @@ import { useApp } from '../store/AppContext'
 import { CATALOGO, ROTULO_TIPO, porId } from '../data/catalogo'
 import { useAbrirItem } from '../components/GlobalSearch'
 import { normalizar, tempoRelativo } from '../lib/format'
-import { storage } from '../lib/storage'
 import type { ItemCatalogo, TipoItem } from '../data/types'
 import { Badge, Button, Card, cx, FavButton, PageHeader, SectionTitle, Tabs, Vazio } from '../components/ui'
 
@@ -31,7 +30,7 @@ export function ItemCard({ i, extra }: { i: ItemCatalogo; extra?: string }) {
   )
 }
 
-const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'material', 'evento', 'artigo', 'consulta']
+const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'evento', 'artigo', 'consulta']
 
 type Aba = 'cientifica' | 'consulta' | 'acervo'
 function abaInicial(param?: string): Aba {
@@ -101,36 +100,6 @@ function Acervo() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{lista.map(i => <ItemCard key={i.id} i={i} />)}</div>
         )}
       </section>
-    </div>
-  )
-}
-
-export function Favoritos() {
-  const { favoritos, navigate } = useApp()
-  const itens = favoritos.map(id => porId.get(id)).filter(Boolean) as ItemCatalogo[]
-  const ideias = (storage.get<{ id: string; titulo: string; categoria: string; fav: boolean }[]>('studio:ideias') ?? []).filter(i => i.fav)
-  const grupos = TIPOS.map(t => ({ t, itens: itens.filter(i => i.tipo === t) })).filter(g => g.itens.length)
-  return (
-    <div className="space-y-8">
-      <PageHeader titulo="Favoritos" subtitulo="Calculadoras, conteúdos, aulas, eventos e materiais que você salvou." icon={<Heart className="size-6" />} tom="rosa" />
-      {itens.length === 0 && ideias.length === 0 ? (
-        <Vazio titulo="Você ainda não salvou nada" texto="Toque no coração em qualquer conteúdo, calculadora, aula ou modelo para guardá-lo aqui." acao={<Button onClick={() => navigate('biblioteca')}>Explorar a biblioteca</Button>} />
-      ) : (
-        <>
-          {grupos.map(g => (
-            <section key={g.t}>
-              <SectionTitle>{ROTULO_TIPO[g.t]} <span className="num text-grafite-2">({g.itens.length})</span></SectionTitle>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{g.itens.map(i => <ItemCard key={i.id} i={i} />)}</div>
-            </section>
-          ))}
-          {ideias.length > 0 && (
-            <section>
-              <SectionTitle acao={<Button variante="fantasma" tamanho="sm" onClick={() => navigate('studio', 'ideias')}>Abrir banco de ideias</Button>}>Ideias de conteúdo favoritas</SectionTitle>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{ideias.map(i => <Card key={i.id} className="p-4"><Badge tom="manteiga">{i.categoria}</Badge><p className="mt-2 font-semibold">{i.titulo}</p></Card>)}</div>
-            </section>
-          )}
-        </>
-      )}
     </div>
   )
 }

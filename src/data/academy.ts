@@ -268,7 +268,7 @@ export const TRILHAS: Trilha[] = [
     modulos: [
       { id: 'm1', titulo: 'Posicionamento', aulas: [
         a('mk-1', 'Comunicação ética nas redes', 10, 'O que observar no Código de Ética sobre publicidade.', ['Revise as regras sobre divulgação de imagens de pacientes, promessas de resultado e associação com produtos.', 'Na dúvida, consulte o CRN da sua região.']),
-        a('mk-2', 'Planejamento editorial', 9, 'Tipos de conteúdo e frequência sustentável.', ['Equilibre conteúdo educativo, de conexão, de autoridade e comercial.', 'Use o Calendário Editorial do Studio Criativo para planejar o mês.']),
+        a('mk-2', 'Planejamento editorial', 9, 'Tipos de conteúdo e frequência sustentável.', ['Equilibre conteúdo educativo, de conexão, de autoridade e comercial.', 'Planeje o mês com antecedência, definindo temas e formatos por semana.']),
       ] },
     ],
     quiz: [

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  Home, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, Palette, ClipboardList,
-  Library, Heart, UserRound, Bell, CalendarDays, PanelLeftClose, PanelLeftOpen, Search, Menu, X, CheckCircle2, AlertCircle, Info,
+  Home, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, ClipboardList,
+  Library, UserRound, Bell, CalendarDays, PanelLeftClose, PanelLeftOpen, Search, Menu, X, CheckCircle2, AlertCircle, Info,
 } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { usePersistentState } from '../lib/storage'
@@ -17,10 +17,8 @@ export const NAV: { id: ViewId; label: string; icon: typeof Home; grupo: 1 | 2 }
   { id: 'calculadoras', label: 'Calculadoras', icon: Calculator, grupo: 1 },
   { id: 'academy', label: 'Nutri Academy', icon: GraduationCap, grupo: 1 },
   { id: 'carreira', label: 'Minha Carreira', icon: BriefcaseBusiness, grupo: 1 },
-  { id: 'studio', label: 'Studio Criativo', icon: Palette, grupo: 1 },
   { id: 'consultorio', label: 'Meu Consultório', icon: ClipboardList, grupo: 1 },
   { id: 'eventos', label: 'Eventos', icon: CalendarDays, grupo: 1 },
-  { id: 'favoritos', label: 'Favoritos', icon: Heart, grupo: 2 },
   { id: 'perfil', label: 'Meu Perfil', icon: UserRound, grupo: 2 },
 ]
 
@@ -50,7 +48,7 @@ export function Avatar({ tamanho = 40 }: { tamanho?: number }) {
 }
 
 function Sidebar({ recolhido, setRecolhido }: { recolhido: boolean; setRecolhido: (v: boolean) => void }) {
-  const { view, navigate, favoritos } = useApp()
+  const { view, navigate } = useApp()
   return (
     <aside className={cx('fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-linha bg-[#fbf8f2] transition-[width] duration-200 lg:flex', recolhido ? 'w-[84px]' : 'w-[264px]')}>
       <div className={cx('flex h-[76px] items-center', recolhido ? 'justify-center' : 'px-6')}>
@@ -73,9 +71,6 @@ function Sidebar({ recolhido, setRecolhido }: { recolhido: boolean; setRecolhido
                   >
                     <Icon className="size-[19px] shrink-0" strokeWidth={1.8} />
                     {!recolhido && <span className="flex-1 truncate text-left">{n.label}</span>}
-                    {!recolhido && n.id === 'favoritos' && favoritos.length > 0 && (
-                      <span className={cx('num rounded-full px-2 text-xs', ativo ? 'bg-creme/20' : 'bg-rosa text-[#8a4a3f]')}>{favoritos.length}</span>
-                    )}
                   </button>
                 </li>
               )
@@ -136,7 +131,7 @@ function Notificacoes() {
 }
 
 function Topbar({ abrirMenu }: { abrirMenu: () => void }) {
-  const { navigate, favoritos, perfil } = useApp()
+  const { navigate, perfil } = useApp()
   const [buscaMobile, setBuscaMobile] = useState(false)
   return (
     <header className="sticky top-0 z-20 border-b border-linha/70 bg-creme/85 backdrop-blur-md">
@@ -147,9 +142,6 @@ function Topbar({ abrirMenu }: { abrirMenu: () => void }) {
         <div className="ml-auto flex items-center gap-1">
           <IconButton label="Buscar" className="md:hidden" onClick={() => setBuscaMobile(true)}><Search className="size-5" /></IconButton>
           <Notificacoes />
-          <IconButton label={`Favoritos (${favoritos.length})`} onClick={() => navigate('favoritos')} className="relative hidden sm:inline-flex">
-            <Heart className="size-5" strokeWidth={1.8} />
-          </IconButton>
           <button type="button" onClick={() => navigate('perfil')} className="ml-1 flex items-center gap-2 rounded-full p-1 pr-1 transition hover:bg-salvia/60 cursor-pointer sm:pr-3" aria-label="Meu perfil">
             <Avatar tamanho={36} />
             <span className="hidden max-w-[120px] truncate text-sm font-semibold sm:block">{perfil.nome || 'Meu perfil'}</span>
