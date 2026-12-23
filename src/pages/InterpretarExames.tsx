@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { RotateCcw, SlidersHorizontal, Check } from 'lucide-react'
+import { RotateCcw, SlidersHorizontal, Check, Info } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { usePersistentState } from '../lib/storage'
 import { fmtNum, parseNum } from '../lib/format'
@@ -48,6 +48,7 @@ export default function InterpretarExames() {
   const [editando, setEditando] = useState<string | null>(null)
   const [rascunho, setRascunho] = useState({ min: '', max: '' })
   const [grupo, setGrupo] = useState<Grupo | 'todos'>('todos')
+  const [info, setInfo] = useState<string | null>(null)
   const visiveis = grupo === 'todos' ? GRUPOS : [grupo]
 
   const faixaDe = (f: Faixa): [number, number] => ajustes[f.id] ?? (f.porSexo ? f.porSexo[sexo] : [f.min, f.max])
@@ -87,35 +88,38 @@ export default function InterpretarExames() {
       </div>
 
       {visiveis.map(g => (
-      <section key={g} aria-labelledby={'grupo-' + g}>
-      <h3 id={'grupo-' + g} className="serif mb-3 text-[22px]">{g}</h3>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <section key={g} className="card px-4 pb-2 pt-4 sm:px-5" aria-labelledby={'grupo-' + g}>
+      <h3 id={'grupo-' + g} className="serif text-[20px] leading-tight">{g}</h3>
+      <div className="mt-1 grid grid-cols-1 gap-x-6 md:grid-cols-2 xl:grid-cols-3">
         {FAIXAS_PADRAO.filter(f => f.grupo === g).map(f => {
           const [min, max] = faixaDe(f)
           const v = parseNum(valores[f.id] ?? '')
           const st = Number.isFinite(v) ? classificar(v, min, max) : null
           const ajustado = !!ajustes[f.id]
-          const pos = st ? posicao(v, min, max) : 0
           return (
-            <Card key={f.id} className={cx('flex flex-col p-4 transition', st === 'baixo' && 'ring-2 ring-manteiga', st === 'alto' && 'ring-2 ring-rosa', st === 'normal' && 'ring-2 ring-salvia-2')}>
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <label htmlFor={'ex-' + f.id} className="font-semibold leading-snug">{f.nome}</label>
-                  <p className="num text-[13px] text-grafite-2">
-                    {ajustado ? 'Faixa' : f.detalhe ? 'Normal no interpretador' : 'Ideal'}: {textoFaixa(min, max)} {f.unidade}
-                    {f.porSexo && !ajustado && <> · {sexo}</>}
+            <div key={f.id} className="border-b border-linha/60 py-2 last:border-b-0">
+              <div className={cx('-mx-2 flex items-center gap-2 rounded-xl px-2 py-1 transition', st === 'baixo' && 'bg-manteiga-2/70', st === 'alto' && 'bg-rosa-2/70', st === 'normal' && 'bg-salvia/60')}>
+                <div className="min-w-0 flex-1">
+                  <label htmlFor={'ex-' + f.id} className="block text-[14px] font-semibold leading-tight">{f.nome}</label>
+                  <p className="num mt-0.5 text-[12px] leading-tight text-grafite-2">
+                    {textoFaixa(min, max)} {f.unidade}
+                    {f.porSexo && !ajustado && <> · {sexo === 'feminino' ? 'F' : 'M'}</>}
                     {ajustado && <> · ajustada</>}
                   </p>
-                  {f.detalhe && !ajustado && <p className="mt-1 text-[12.5px] leading-snug text-grafite-2"><span className="font-semibold">Planilha:</span> {f.detalhe}</p>}
                 </div>
-                <button type="button" aria-label={`Ajustar faixa de ${f.nome}`} title="Ajustar faixa" onClick={() => { setEditando(editando === f.id ? null : f.id); setRascunho({ min: String(min), max: Number.isFinite(max) ? String(max) : '' }) }} className="rounded-full p-2 text-grafite-2 hover:bg-creme cursor-pointer"><SlidersHorizontal className="size-4" /></button>
+                <input id={'ex-' + f.id} type="text" inputMode="decimal" autoComplete="off" placeholder="—" aria-describedby={'st-' + f.id} className="field num shrink-0 text-center" style={{ width: 84, minHeight: 36, padding: '4px 8px', fontSize: 15 }} value={valores[f.id] ?? ''} onChange={e => setValores({ ...valores, [f.id]: e.target.value })} />
+                <span id={'st-' + f.id} className={cx('flex h-8 w-[58px] shrink-0 items-center justify-center rounded-full text-[12px] font-bold', st ? ESTILO[st].cls : 'bg-creme-2 text-grafite-2/60')} aria-live="polite">{st ? ESTILO[st].rotulo : '—'}</span>
+                <div className="flex shrink-0 flex-col">
+                  <button type="button" aria-label={`Ajustar faixa de ${f.nome}`} title="Ajustar faixa" onClick={() => { setEditando(editando === f.id ? null : f.id); setRascunho({ min: String(min), max: Number.isFinite(max) ? String(max) : '' }) }} className="rounded-full p-1 text-grafite-2 hover:bg-creme cursor-pointer"><SlidersHorizontal className="size-3.5" /></button>
+                  {f.detalhe && <button type="button" aria-label={`Ver faixas da planilha para ${f.nome}`} aria-expanded={info === f.id} title="Faixas da planilha" onClick={() => setInfo(info === f.id ? null : f.id)} className={cx('rounded-full p-1 hover:bg-creme cursor-pointer', info === f.id ? 'text-oliva' : 'text-grafite-2')}><Info className="size-3.5" /></button>}
+                </div>
               </div>
-
+              {info === f.id && f.detalhe && <p className="mt-1 rounded-lg bg-creme px-2.5 py-1.5 text-[12.5px] leading-snug text-grafite-2"><span className="font-semibold text-grafite">Planilha:</span> {f.detalhe}</p>}
               {editando === f.id && (
-                <form className="mt-2 flex flex-wrap items-end gap-2 rounded-xl bg-creme p-2" onSubmit={e => {
+                <form className="mt-1 flex flex-wrap items-end gap-2 rounded-xl bg-creme p-2" onSubmit={e => {
                   e.preventDefault()
                   const a = parseNum(rascunho.min), b = rascunho.max.trim() ? parseNum(rascunho.max) : Infinity
-                  if (!(Number.isFinite(a) && Number.isFinite(b) && a >= 0 && b > a)) { toast('O mínimo precisa ser menor que o máximo.', 'erro'); return }
+                  if (!(Number.isFinite(a) && b > a && a >= 0)) { toast('O mínimo precisa ser menor que o máximo.', 'erro'); return }
                   setAjustes({ ...ajustes, [f.id]: [a, b] }); setEditando(null); toast(`Faixa de ${f.nome} ajustada.`)
                 }}>
                   <label className="flex w-20 flex-col text-xs font-semibold">Mín.<input className="field num min-h-9 py-1 text-sm" inputMode="decimal" value={rascunho.min} onChange={e => setRascunho({ ...rascunho, min: e.target.value })} /></label>
@@ -124,21 +128,8 @@ export default function InterpretarExames() {
                   {ajustado && <Button variante="fantasma" tamanho="sm" onClick={() => { const c = { ...ajustes }; delete c[f.id]; setAjustes(c); setEditando(null) }}>Padrão</Button>}
                 </form>
               )}
-
-              <div className="mt-3 flex items-center gap-2">
-                <div className="relative flex-1">
-                  <input id={'ex-' + f.id} type="text" inputMode="decimal" autoComplete="off" placeholder="Resultado" className="field num pr-24" value={valores[f.id] ?? ''} onChange={e => setValores({ ...valores, [f.id]: e.target.value })} />
-                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-grafite-2">{f.unidade}</span>
-                </div>
-                <span className={cx('flex min-h-11 min-w-[84px] items-center justify-center rounded-full px-3 text-sm font-bold', st ? ESTILO[st].cls : 'bg-creme-2 text-grafite-2/70')} aria-live="polite">{st ? ESTILO[st].rotulo : '—'}</span>
-              </div>
-              {st && (
-                <div className="relative mt-3 h-2 rounded-full" style={{ background: 'linear-gradient(90deg,#f4e3a6 0 25%,#d3dabd 25% 75%,#f3dcd6 75%)' }} aria-hidden>
-                  <span className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-grafite shadow" style={{ left: `${pos}%` }} />
-                </div>
-              )}
-              {valores[f.id] && !Number.isFinite(v) && <p className="mt-1 text-[13px] text-rosa-escuro">Digite apenas números (ex.: 85 ou 1,2).</p>}
-            </Card>
+              {valores[f.id] && !Number.isFinite(v) && <p className="mt-1 text-[12px] text-rosa-escuro">Digite apenas números (ex.: 85 ou 1,2).</p>}
+            </div>
           )
         })}
       </div>
@@ -148,7 +139,7 @@ export default function InterpretarExames() {
       {Object.keys(ajustes).length > 0 && <Button variante="fantasma" tamanho="sm" icon={<RotateCcw className="size-4" />} onClick={() => { resetAjustes(); toast('Todas as faixas voltaram ao padrão.', 'info') }}>Restaurar todas as faixas</Button>}
 
       <Aviso tom="rosa" titulo="Como ler estas faixas">
-        As faixas são os <strong>valores ideais (funcionais)</strong> da planilha da equipe, mais restritos que os intervalos de muitos laboratórios. Um resultado fora delas não significa doença. Os laboratórios usam métodos e unidades diferentes, então confira sempre a unidade do laudo e, se precisar, ajuste a faixa no botão ao lado do nome. Para deixar uma faixa sem limite máximo, deixe o campo "Máx." vazio. O resultado é apenas um apoio: não substitui avaliação clínica nem fecha diagnóstico. Os valores digitados não são salvos.
+        As faixas são os <strong>valores ideais (funcionais)</strong> da planilha da equipe, mais restritos que os intervalos de muitos laboratórios. Um resultado fora delas não significa doença. Os laboratórios usam métodos e unidades diferentes, então confira sempre a unidade do laudo e, se precisar, ajuste a faixa no botão de ajuste de cada exame. O botão (i) mostra as faixas graduadas da planilha. Para deixar uma faixa sem limite máximo, deixe o campo "Máx." vazio. O resultado é apenas um apoio: não substitui avaliação clínica nem fecha diagnóstico. Os valores digitados não são salvos.
       </Aviso>
 
       <Card className="p-5">
