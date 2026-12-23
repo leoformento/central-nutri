@@ -32,7 +32,7 @@ export const TRILHAS: Trilha[] = [
           a('fc-3', 'Estrutura mínima para começar a atender', 9, 'Equipamentos, local, documentos e processos essenciais.', [
             'Comece com o essencial: balança calibrada, estadiômetro, fita métrica inelástica e um processo organizado de registro.',
             'Defina políticas de agendamento, cancelamento e retorno por escrito antes do primeiro atendimento.',
-            'Use a agenda e o checklist do dia em Meu Consultório para organizar sua rotina.',
+            'Uma agenda e um checklist simples antes de cada atendimento ajudam a organizar a rotina.',
           ]),
           a('fc-4', 'LGPD na rotina da nutricionista', 11, 'Conceitos básicos da Lei Geral de Proteção de Dados para quem lida com dados de saúde.', [
             'Dados de saúde são considerados dados pessoais sensíveis pela LGPD (Lei nº 13.709/2018) e exigem cuidados reforçados.',
@@ -61,7 +61,7 @@ export const TRILHAS: Trilha[] = [
             'Revise as informações enviadas previamente e os exames disponíveis, sem formar conclusões antecipadas.',
             'Abra a consulta explicando a estrutura do encontro, o tempo disponível e como os dados serão tratados.',
             'Perguntas abertas ("O que te trouxe aqui hoje?") favorecem a escuta.',
-          ], ['Checklist do dia (Meu Consultório)']),
+          ]),
           a('pc-2', 'Anamnese alimentar', 14, 'Ferramentas de avaliação do consumo e seus vieses.', [
             'Recordatório de 24 horas, diário alimentar e questionário de frequência alimentar têm objetivos e limitações diferentes.',
             'O recordatório de 24 h depende da memória e pode não representar o consumo habitual; repetições em dias não consecutivos melhoram a estimativa.',

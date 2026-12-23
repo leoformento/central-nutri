@@ -23,8 +23,6 @@ export const FERRAMENTAS = [
   { id: 'fer-financas', titulo: 'Planejamento financeiro', resumo: 'Receitas, despesas, meta mensal e lucro estimado.', view: 'carreira' as ViewId, param: 'financas' },
   { id: 'fer-metas', titulo: 'Metas e tarefas profissionais', resumo: 'Organize objetivos e acompanhe resultados.', view: 'carreira' as ViewId, param: 'metas' },
   { id: 'fer-interpretar', titulo: 'Interpretar resultados de exames', resumo: 'Digite o resultado e veja se está baixo, normal ou alto, pelas faixas ideais: hemograma, glicemia, HbA1c, insulina, HOMA, perfil lipídico, TSH, T3, T4, anticorpos, TGO, TGP, GGT, bilirrubinas, ureia, creatinina, ácido úrico, albumina, PCR, ferritina, VHS, homocisteína, vitaminas D, B12, A, E e C, folato, ferro, transferrina, zinco, cobre, magnésio, lactato, CPK, cortisol e ACTH.', view: 'clinica' as ViewId, param: 'interpretar' },
-  { id: 'fer-agenda', titulo: 'Agenda de atendimentos', resumo: 'Calendário por dia e hora para anotar atendimentos e compromissos, com cores.', view: 'consultorio' as ViewId, param: 'agenda' },
-  { id: 'fer-checklist-dia', titulo: 'Checklist do dia', resumo: 'Lista de tarefas antes da consulta, separada por dia.', view: 'consultorio' as ViewId, param: 'checklist' },
 ]
 
 export const ROTULO_TIPO: Record<TipoItem, string> = {
@@ -46,7 +44,7 @@ export const ROTULO_TIPO: Record<TipoItem, string> = {
 
 export const CATALOGO: ItemCatalogo[] = [
   ...CALCULADORAS.map(c => ({ id: c.id, tipo: 'calculadora' as const, titulo: c.titulo, resumo: c.resumo, categoria: 'Calculadoras', view: 'calculadoras' as ViewId, param: c.id })),
-  ...FERRAMENTAS.map(f => ({ id: f.id, tipo: 'ferramenta' as const, titulo: f.titulo, resumo: f.resumo, categoria: ({ carreira: 'Minha Carreira', clinica: 'Central Clínica', consultorio: 'Meu Consultório' } as Record<string, string>)[f.view] ?? 'Ferramentas', view: f.view, param: f.param })),
+  ...FERRAMENTAS.map(f => ({ id: f.id, tipo: 'ferramenta' as const, titulo: f.titulo, resumo: f.resumo, categoria: ({ carreira: 'Minha Carreira', clinica: 'Central Clínica' } as Record<string, string>)[f.view] ?? 'Ferramentas', view: f.view, param: f.param })),
   ...CONTEUDOS.map(c => ({ id: c.id, tipo: 'conteudo' as const, titulo: c.titulo, resumo: c.resumo + ' ' + c.tags.join(' '), categoria: c.categoria, view: 'clinica' as ViewId, param: c.id })),
   ...EXAMES.map(e => ({ id: 'ex-' + e.id, tipo: 'exame' as const, titulo: e.nome + (e.sigla ? ` (${e.sigla})` : ''), resumo: e.avalia + ' ' + [...e.nutrientes, ...e.patologias].join(' '), categoria: 'Exames laboratoriais', view: 'clinica' as ViewId, param: 'ex-' + e.id })),
   ...TRILHAS.map(t => ({ id: 'tr-' + t.id, tipo: 'trilha' as const, titulo: t.titulo, resumo: t.descricao, categoria: 'Nutri Academy', view: 'academy' as ViewId, param: 'tr-' + t.id })),

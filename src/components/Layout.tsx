@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  Home, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, ClipboardList,
+  Home, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness,
   Library, UserRound, ShoppingBasket, Bell, CalendarDays, PanelLeftClose, PanelLeftOpen, Search, Menu, X, CheckCircle2, AlertCircle, Info,
 } from 'lucide-react'
 import { useApp } from '../store/AppContext'
@@ -17,7 +17,6 @@ export const NAV: { id: ViewId; label: string; icon: typeof Home; grupo: 1 | 2 }
   { id: 'calculadoras', label: 'Calculadoras', icon: Calculator, grupo: 1 },
   { id: 'academy', label: 'Nutri Academy', icon: GraduationCap, grupo: 1 },
   { id: 'carreira', label: 'Minha Carreira', icon: BriefcaseBusiness, grupo: 1 },
-  { id: 'consultorio', label: 'Meu Consultório', icon: ClipboardList, grupo: 1 },
   { id: 'eventos', label: 'Eventos', icon: CalendarDays, grupo: 1 },
   { id: 'mercado', label: 'Mercado Saudável', icon: ShoppingBasket, grupo: 1 },
   { id: 'perfil', label: 'Meu Perfil', icon: UserRound, grupo: 2 },

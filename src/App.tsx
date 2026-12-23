@@ -9,7 +9,6 @@ const Clinica = lazy(() => import('./pages/Clinica'))
 const Calculadoras = lazy(() => import('./pages/Calculadoras'))
 const Academy = lazy(() => import('./pages/Academy'))
 const Carreira = lazy(() => import('./pages/Carreira'))
-const Consultorio = lazy(() => import('./pages/Consultorio'))
 const Eventos = lazy(() => import('./pages/Eventos'))
 const Biblioteca = lazy(() => import('./pages/Biblioteca'))
 const Perfil = lazy(() => import('./pages/Perfil'))
@@ -19,7 +18,7 @@ function Rotas() {
   const { view, navKey } = useApp()
   const Page = {
     inicio: Dashboard, clinica: Clinica, calculadoras: Calculadoras, academy: Academy, carreira: Carreira,
-    consultorio: Consultorio, eventos: Eventos, biblioteca: Biblioteca, mercado: Mercado, perfil: Perfil,
+    eventos: Eventos, biblioteca: Biblioteca, mercado: Mercado, perfil: Perfil,
   }[view]
   return (
     <Suspense fallback={<div className="py-24 text-center text-grafite-2">Carregando…</div>}>
