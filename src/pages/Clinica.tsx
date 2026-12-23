@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, BookOpen, FlaskConical, Search, Stethoscope, CalendarCheck, UserCheck, AlertTriangle, Gauge } from 'lucide-react'
-import InterpretarExames, { FAIXAS_PADRAO } from './InterpretarExames'
+import InterpretarExames, { FAIXAS_PADRAO, textoFaixa } from './InterpretarExames'
 import { useApp } from '../store/AppContext'
 import { CONTEUDOS, CATEGORIAS_CLINICA } from '../data/clinica'
 import { EXAMES } from '../data/exames'
@@ -207,7 +207,7 @@ function DetalheExame({ e, voltar }: { e: Exame; voltar: () => void }) {
           <span><strong className="text-grafite">Patologias:</strong> {e.patologias.join(', ')}</span>
           <span><strong className="text-grafite">Especialidades:</strong> {e.especialidades.join(', ')}</span>
         </div>
-        <div className="mt-6"><Aviso tom="rosa" titulo="Valores de referência">{(() => { const mapa: Record<string, string> = { ferritina: 'ferritina', 'vitamina-b12': 'b12', 'vitamina-d': 'vitd', tsh: 'tsh', creatinina: 'creatinina' }; const fx = FAIXAS_PADRAO.find(x => x.id === mapa[e.id]); return fx ? <>Faixa usada no interpretador: <strong className="num">{fx.porSexo ? `F ${fx.porSexo.feminino.join('–')} · M ${fx.porSexo.masculino.join('–')}` : `${fx.min}–${fx.max}`} {fx.unidade}</strong> ({fx.origem === 'alvo' ? 'faixa adequada definida pela profissional' : 'referência usual para adultos'}). Confira o intervalo e a unidade do próprio laudo. </> : <><span className="inline-flex items-center gap-1"><AlertTriangle className="size-4" /> Use o intervalo informado no laudo,</span> considerando população, unidade e método do laboratório. </> })()}Resultado isolado não é diagnóstico.</Aviso></div>
+        <div className="mt-6"><Aviso tom="rosa" titulo="Valores de referência">{(() => { const mapa: Record<string, string> = { hemoglobina: 'hemoglobina', ferritina: 'ferritina', 'vitamina-b12': 'b12', 'vitamina-d': 'vitd', hba1c: 'hba1c', 'glicemia-jejum': 'glicemia', tsh: 'tsh', albumina: 'albumina', pcr: 'pcr', creatinina: 'creatinina', ureia: 'ureia' }; const fx = FAIXAS_PADRAO.find(x => x.id === mapa[e.id]); return fx ? <>Faixa ideal usada no interpretador: <strong className="num">{fx.porSexo ? `F ${textoFaixa(...fx.porSexo.feminino)} · M ${textoFaixa(...fx.porSexo.masculino)}` : textoFaixa(fx.min, fx.max)} {fx.unidade}</strong> (planilha de referências da equipe). Confira o intervalo e a unidade do próprio laudo. </> : <><span className="inline-flex items-center gap-1"><AlertTriangle className="size-4" /> Use o intervalo informado no laudo,</span> considerando população, unidade e método do laboratório. </> })()}Resultado isolado não é diagnóstico.</Aviso></div>
         <div className="mt-6">
           <h4 className="serif text-lg">Referências</h4>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-[14px] text-grafite-2">{e.referencias.map(r => <li key={r}>{r}</li>)}</ol>

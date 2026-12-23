@@ -79,13 +79,30 @@ describe('conversão', () => {
   })
 })
 
-import { classificar, FAIXAS_PADRAO } from '../pages/InterpretarExames'
+import { classificar, FAIXAS_PADRAO, textoFaixa, posicao } from '../pages/InterpretarExames'
 describe('interpretador de exames', () => {
   it('classifica baixo/normal/alto com limites inclusivos', () => {
-    const f = FAIXAS_PADRAO.find(x => x.id === 'ferritina')!
-    expect(classificar(69, f.min, f.max)).toBe('baixo')
-    expect(classificar(70, f.min, f.max)).toBe('normal')
-    expect(classificar(150, f.min, f.max)).toBe('normal')
-    expect(classificar(151, f.min, f.max)).toBe('alto')
+    const f = FAIXAS_PADRAO.find(x => x.id === 'b12')!
+    expect(classificar(549, f.min, f.max)).toBe('baixo')
+    expect(classificar(550, f.min, f.max)).toBe('normal')
+    expect(classificar(1000, f.min, f.max)).toBe('normal')
+    expect(classificar(1001, f.min, f.max)).toBe('alto')
+  })
+  it('usa a faixa por sexo e aceita faixas abertas', () => {
+    const fer = FAIXAS_PADRAO.find(x => x.id === 'ferritina')!
+    expect(fer.porSexo).toEqual({ feminino: [60, 100], masculino: [70, 120] })
+    const hdl = FAIXAS_PADRAO.find(x => x.id === 'hdl')!
+    expect(classificar(500, ...hdl.porSexo!.feminino)).toBe('normal')
+    expect(classificar(59, ...hdl.porSexo!.feminino)).toBe('baixo')
+    expect(textoFaixa(60, Infinity)).toBe('> 60')
+    expect(textoFaixa(0, 100)).toBe('< 100')
+    expect(posicao(80, 60, Infinity)).toBeGreaterThan(25)
+  })
+  it('tem ids únicos, unidades e faixas coerentes', () => {
+    expect(new Set(FAIXAS_PADRAO.map(f => f.id)).size).toBe(FAIXAS_PADRAO.length)
+    for (const f of FAIXAS_PADRAO) {
+      expect(f.max).toBeGreaterThan(f.min)
+      if (f.porSexo) for (const [a, b] of Object.values(f.porSexo)) expect(b).toBeGreaterThan(a)
+    }
   })
 })

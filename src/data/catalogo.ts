@@ -21,7 +21,7 @@ export const FERRAMENTAS = [
   { id: 'fer-precificacao', titulo: 'Precificação de consultas', resumo: 'Calcule faturamento necessário e preço médio por consulta.', view: 'carreira' as ViewId, param: 'precificacao' },
   { id: 'fer-financas', titulo: 'Planejamento financeiro', resumo: 'Receitas, despesas, meta mensal e lucro estimado.', view: 'carreira' as ViewId, param: 'financas' },
   { id: 'fer-metas', titulo: 'Metas e tarefas profissionais', resumo: 'Organize objetivos e acompanhe resultados.', view: 'carreira' as ViewId, param: 'metas' },
-  { id: 'fer-interpretar', titulo: 'Interpretar resultados de exames', resumo: 'Digite o resultado e veja se está baixo, normal ou alto: ferritina, B12, vitamina D, ferro, vitaminas A, E e C, TGO, TGP, creatinina, TSH, T3 e T4 livres.', view: 'clinica' as ViewId, param: 'interpretar' },
+  { id: 'fer-interpretar', titulo: 'Interpretar resultados de exames', resumo: 'Digite o resultado e veja se está baixo, normal ou alto, pelas faixas ideais: hemograma, glicemia, HbA1c, insulina, HOMA, perfil lipídico, TSH, T3, T4, anticorpos, TGO, TGP, GGT, bilirrubinas, ureia, creatinina, ácido úrico, albumina, PCR, ferritina, VHS, homocisteína, vitaminas D, B12, A, E e C, folato, ferro, transferrina, zinco, cobre, magnésio, lactato, CPK, cortisol e ACTH.', view: 'clinica' as ViewId, param: 'interpretar' },
   { id: 'fer-agenda', titulo: 'Agenda de atendimentos', resumo: 'Calendário por dia e hora para anotar atendimentos e compromissos, com cores.', view: 'consultorio' as ViewId, param: 'agenda' },
   { id: 'fer-checklist-dia', titulo: 'Checklist do dia', resumo: 'Lista de tarefas antes da consulta, separada por dia.', view: 'consultorio' as ViewId, param: 'checklist' },
 ]
