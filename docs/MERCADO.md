@@ -24,6 +24,20 @@ npm test && npm run build
 
 O ambiente de nuvem **central-nutri** libera `br.openfoodfacts.org`, `world.openfoodfacts.org` e `images.openfoodfacts.org`.
 
+## Só industrializados saudáveis
+
+- **Lupa:** nenhum alerta "Alto em" da rotulagem frontal (veja os limites abaixo).
+- **Nutri-Score:** até C, quando informado.
+- **Composição:** sem gordura hidrogenada e sem açúcar, xarope ou maltodextrina como primeiro ingrediente.
+- **Fora da seleção:** grupos tipicamente ultraprocessados e pouco nutritivos (recheados, salgadinhos de pacote, embutidos, achocolatados, empanados, instantâneos). A lista fica em `NAO_SAUDAVEL`.
+- **Categorias pequenas:** uma categoria com menos de 4 produtos que passam no filtro não aparece. É o caso de sucos: os sucos integrais, mesmo sem açúcar adicionado, ficam com Nutri-Score D ou E.
+
+**Selos** de cada produto:
+- composição simples: NOVA 1 ou 2, ou até 4 ingredientes sem aditivos;
+- fonte de proteínas: 5 g ou mais na porção;
+- fonte de fibras: 2,5 g ou mais na porção;
+- com edulcorante.
+
 ## Como os produtos são escolhidos
 
 As regras de cada categoria ficam em `CATEGORIAS`, no começo de `scripts/mercado.py`.

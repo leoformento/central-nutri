@@ -1,6 +1,7 @@
 import dados from './mercado.json'
 
 export type Alerta = 'acucar' | 'gordura-saturada' | 'sodio'
+export type Selo = 'simples' | 'proteina' | 'fibras' | 'edulcorante'
 export interface Nutrientes {
   kcal: number | null
   carboidratos: number | null
@@ -23,6 +24,7 @@ export interface Produto {
   por100: Nutrientes
   porPorcao: Nutrientes | null
   alertas: Alerta[]
+  selos: Selo[]
   nutriscore: 'a' | 'b' | 'c' | 'd' | 'e' | null
   nova: 1 | 2 | 3 | 4 | null
   aditivos: number | null

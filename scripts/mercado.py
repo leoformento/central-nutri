@@ -7,7 +7,13 @@ Uso:
 Fonte: Open Food Facts (https://br.openfoodfacts.org). Dados sob licença ODbL,
 fotos sob CC BY-SA. Os dados são colaborativos: podem estar desatualizados.
 
-Critério "mais saudável" (transparente e explicado na tela):
+Só entram industrializados saudáveis: sem nenhum alerta "Alto em" da lupa, Nutri-Score até C,
+sem gordura hidrogenada, sem açúcar como primeiro ingrediente e fora de grupos tipicamente
+ultraprocessados (recheados, salgadinhos, embutidos, achocolatados...). Cada produto recebe selos:
+composição simples, fonte de proteínas (>= 5 g na porção), fonte de fibras (>= 2,5 g na porção)
+e "com edulcorante".
+
+Critério de ordem (transparente e explicado na tela):
   1. Alertas da rotulagem frontal da ANVISA (RDC 429/2020, IN 75/2020), por 100 g ou 100 ml:
      sólidos: açúcares adicionados >= 15 g, gordura saturada >= 6 g, sódio >= 600 mg;
      líquidos: açúcares adicionados >= 7,5 g, gordura saturada >= 3 g, sódio >= 300 mg.
@@ -37,9 +43,6 @@ def C(id, nome, tags=(), buscas=(), incluir='', excluir='', kcal=(0, 950), sodio
                 sodioMin=sodioMin, liquido=liquido, acucarNatural=acucarNatural, gorduraNatural=gorduraNatural)
 
 CATEGORIAS = [
-    C('frios', 'Frios e embutidos', ['hams', 'sausages', 'prepared-meats', 'meats'], ['peito de peru', 'blanquet', 'presunto', 'peito de frango defumado'],
-      r'presunto|peito de (peru|frango)|blanquet|lombo|mortadela|salame|salsich|lingui[cç]|apresuntad|rosbife|copa|chester',
-      r'hamb[uú]rguer|empanad|nugget|carne mo[ií]da|\bfile\b|fil[eé] de|congelad|passarinho|crispy|bacon|pat[eê]|lasanha|sanduiche|toast|chips|sensa[cç]|ricota|soja|salada|batata|pizza|recheadinho|biscoito|club social|azeitona|salgadinho|ateli', (60, 450), 150),
     C('iogurtes', 'Iogurtes', ['yogurts', 'greek-style-yogurts'], ['iogurte natural'], '', r'bebida|whey', (25, 200), acucarNatural=True),
     C('bebidas-lacteas', 'Bebidas lácteas e kefir', ['dairy-drinks', 'fermented-milk-drinks', 'kefirs'], ['kefir'], '', r'caf[eé]|nescaf|chocolate', (20, 150), liquido=True, acucarNatural=True),
     C('queijos', 'Queijos', ['cheeses', 'cottage-cheeses', 'ricotta'], ['queijo cottage', 'ricota'], '', r'requeij|cream cheese|creme de|moelleux|quark|veg', (70, 500), acucarNatural=True),
@@ -51,15 +54,14 @@ CATEGORIAS = [
     C('sucos', 'Sucos', ['fruit-juices', 'orange-juices', 'grape-juices'], ['suco integral'], '', r'n[eé]ctar|refresco|bebida|p[oó] para|concentrad|\bjuice\b', (20, 95), liquido=True, acucarNatural=True),
     C('agua-de-coco', 'Água de coco', ['coconut-waters'], [], '', r'mango|manga|sabor', (10, 45), liquido=True, acucarNatural=True),
     C('molho-tomate', 'Molho de tomate', ['tomato-sauces'], ['passata'], '', r'ketchup|catchup|bolonhes|bolognese', (10, 120)),
-    C('condimentos', 'Ketchup, mostarda e maionese', ['ketchup', 'mayonnaises', 'mustards'], [], '', r'lakers|nba', (10, 750)),
     C('barras-proteina', 'Barras de proteína', ['protein-bars'], ['barra de proteina'], '', '', (250, 520)),
     C('barras-cereal', 'Barras de cereal e nuts', ['cereal-bars'], ['barra de nuts', 'barra de cereal'], '', r'protein', (280, 520)),
     C('batatas', 'Batatas pré-fritas e congeladas', ['frozen-fried-potatoes', 'frozen-potato-fries', 'potatoes-and-their-products'], ['batata pre frita', 'batata congelada'],
       r'pr[eé].?frit|congelad|airfryer|smile|carinha|canoa|palito|r[uú]stica|mccain|bem brasil', r'chips|palha|ondulad|lay|pringles|crisp|elma', (60, 320)),
     C('snacks', 'Chips, snacks e pipoca', ['crisps', 'corn-chips', 'salty-snacks-made-from-potato', 'popcorn'], ['chips de mandioca', 'chips de batata doce'], '',
       r'milho (para|de) pipoca|milho pipoca|pipoca (premium|tipo)|tipo 1|pr[eé].?frit|congelad', (300, 620)),
-    C('paes', 'Pães e wraps', ['breads', 'sliced-breads', 'wholemeal-breads', 'tortillas'], ['pao integral', 'wrap integral'], '', r'bolo|panetone|torrada|toast|bisnaguinha doce|croissant|tortilla a la', (180, 400)),
-    C('biscoitos', 'Biscoitos e torradas', ['biscuits', 'crackers'], ['torrada integral', 'biscoito de arroz'], '', r'pocky|recheado|bisc rech|wafer', (300, 560)),
+    C('paes', 'Pães e wraps', ['breads', 'sliced-breads', 'wholemeal-breads', 'tortillas'], ['pao integral', 'wrap integral'], '', r'bolo|panetone|torrada|toast|bisnaguinha|croissant|tortilla a la|pao de leite|hot ?dog|hamburguer|brioche|doce', (180, 400)),
+    C('biscoitos', 'Biscoitos e torradas', ['biscuits', 'crackers'], ['torrada integral', 'biscoito de arroz'], '', r'pocky|recheado|bisc rech|wafer|cacau|chocolate|gotas|\bmel\b|belvita|cream cracker|amanteigad', (300, 560)),
     C('cereais', 'Cereais matinais e granola', ['breakfast-cereals', 'granolas'], ['granola'], '', r'^aveia|\baveia (em )?flocos|canjiquinha|farinha|mucilon|neston', (300, 520)),
     C('aveia', 'Aveia', ['rolled-oats', 'oat-flakes'], ['aveia em flocos'], r'aveia|oat', '', (300, 420), acucarNatural=True),
     C('pasta-amendoim', 'Pasta de amendoim', ['peanut-butters'], ['pasta de amendoim'], r'pasta|amendo|maní|mani\b|butter|creme', r'p[oó]\b|em p[oó]|pa[cç]oca', (480, 700), gorduraNatural=True),
@@ -68,14 +70,36 @@ CATEGORIAS = [
     C('massas', 'Massas', ['pastas'], ['macarrao integral'], '', r'instant[aâ]ne|l[aá]men|miojo|\bcup\b', (300, 400)),
     C('peixes', 'Atum e sardinha', ['canned-tunas', 'sardines'], [], '', '', (80, 350), 50),
     C('azeites', 'Azeites', ['olive-oils'], [], r'azeite|olive|oliva', r'misto|soja', (780, 920), gorduraNatural=True),
-    C('chocolate', 'Chocolate amargo', ['dark-chocolates'], ['chocolate 70'], r'chocolate|cacau|cacao|dark|amargo|intense|%', '', (400, 680)),
+    C('congelados', 'Vegetais e frutas congelados', ['frozen-vegetables', 'frozen-fruits', 'fruit-pulps'],
+      ['brocolis congelado', 'ervilha congelada', 'espinafre congelado', 'seleta de legumes', 'polpa de fruta', 'mirtilo congelado', 'legumes congelados'],
+      r'congelad|polpa|br[oó]colis|ervilha|espinafre|seleta|legumes|couve|vagem|milho|cenoura|mirtilo|morango|acerola|maracuj|abacaxi|manga|frutas|caju|goiaba|mix',
+      r'batata|frit|empanad|lasanha|pizza|torta|sorvete|a[cç]a[ií]|xarope|n[eé]ctar|suco pronto', (5, 150), acucarNatural=True),
+    C('leguminosas', 'Feijão, grão-de-bico e leguminosas prontos', ['canned-chickpeas', 'canned-beans', 'canned-peas', 'canned-lentils', 'canned-corn'],
+      ['grao de bico cozido', 'feijao cozido', 'lentilha cozida', 'ervilha em conserva', 'milho verde em conserva', 'feijao carioca cozido'],
+      r'gr[aã]o|feij[aã]o|lentilha|ervilha|milho|seleta', r'feijoada|tropeiro|caldo|tempero|sopa|crocante|farinha|pipoca|cr[eé]me', (30, 220), acucarNatural=True),
+    C('proteinas', 'Frango, peixe e carnes congelados', ['frozen-chicken-breasts', 'chicken-breasts', 'frozen-fish-fillets', 'fish-fillets', 'hamburgers'],
+      ['file de peito de frango', 'file de tilapia', 'frango desfiado', 'hamburguer bovino', 'file de merluza', 'peito de frango congelado', 'sassami'],
+      r'fil[eé]|frango|til[aá]pia|merluza|salm[aã]o|peixe|hamb[uú]rguer|sassami|desfiado|peito|coxa|cubos|tirinhas',
+      r'empanad|nugget|crispy|steak de frango|lingui|salsich|presunto|defumad|peru|empan|chicken pop|parmegian|recheado|cordon|almondeg', (60, 260)),
+    C('homus', 'Homus, tahine e pastas salgadas', ['hummus', 'tahini'], ['homus', 'hummus', 'tahine', 'pasta de grao de bico'],
+      r'hom[uo]s|hummus|tahin|gr[aã]o|pasta|pat[eê] de', r'amendoim|avel[aã]|chocolate|cacau|doce', (60, 700), gorduraNatural=True),
+    C('tapioca', 'Tapioca, cuscuz e farinhas integrais', ['tapioca', 'corn-flour', 'couscous'], ['goma de tapioca', 'flocao de milho', 'farinha de aveia', 'cuscuz de milho', 'farinha de mandioca'],
+      r'tapioca|goma|floc[aã]o|cuscuz|farinha|fub[aá]', r'bolo|mistura|doce|recheio|sabor|biscoito|massa para|trigo(?! integral)', (300, 420), acucarNatural=True),
     C('geleias', 'Geleias', ['jams'], ['geleia sem acucar'], r'gel[eé]i|fruta|doce de', r'bala|trident|pat[eê]|pa[cç]oca|pimenta|vinho|bacon|mocot', (30, 320)),
 ]
 
 # Produtos com nome em outro idioma ou de outros países que aparecem marcados como "Brasil".
 ESTRANGEIRO = (r'\b(jugo|manzana|naranja|pur jus|moelleux|salud|ar[aá]ndanos|avena|pasas|turr[oó]n|mermelada|durazno|lomitos|at[uú]n|'
-               r'leche|papas|surtidas|soprole|quillayes|balkis|san benito|granix|pingo doce|en l[ií]nea|ethiquable|guallarauco|afe|ama time|fynbo|enlinea|colaci[oó]n|cubierta|relleno|sin az[uú]car|nuez|aceite|virgen|nudeln|p[aâ]tes|espa[nñ]ola|palomitas|ma[ií]z)\b')
+               r'leche|papas|surtidas|soprole|quillayes|balkis|san benito|granix|pingo doce|en l[ií]nea|ethiquable|guallarauco|afe|ama time|fynbo|enlinea|colaci[oó]n|cubierta|relleno|sin az[uú]car|nuez|aceite|virgen|nudeln|p[aâ]tes|espa[nñ]ola|palomitas|ma[ií]z|semillas|fideo|pollo|filetitos)\b')
 MAX_POR_MARCA = 3
+MIN_POR_CATEGORIA = 4  # categoria com menos produtos saudáveis que isso não aparece
+
+# Só entram industrializados saudáveis: nada de produtos tipicamente ultraprocessados e pouco nutritivos.
+NAO_SAUDAVEL = (r'recheado|wafer|cookie|\bbala\b|pirulito|refrigerante|refresco|achocolatad|nescau|toddy|cobertura|ao leite|'
+                r'cheetos|pringles|doritos|ruffles|fandangos|cebolitos|torcida|elma chips|lay.?s|nacho|tortilla chips|salgadinho|'
+                r'bacon|cheddar|calabresa|salsich|lingui[cç]|mortadela|salame|presunto|nugget|empanad|instant[aâ]ne|miojo|'
+                r'manteiga de cinema|creme de avel|nutella|doce de leite|leite condensado|chantilly|sorvete|panetone|bolo')
+EDULCORANTE = r'sucralose|estevi|stevi|esteviol|acesulfam|aspartam|sacarina|ciclamato|eritritol|xilitol|maltitol|sorbitol|taumatina|monk ?fruit|edulcorante'
 
 
 def curl(url, saida=None):
@@ -207,15 +231,29 @@ def montar(cache):
             if c['gorduraNatural'] and 'gordura-saturada' in al: al.remove('gordura-saturada')
             ns = (p.get('nutriscore_grade') or '').lower()
             ns = ns if len(ns) == 1 and ns in 'abcde' else None
+            ingr = (p.get('ingredients_text_pt') or p.get('ingredients_text') or '').strip()
+            ingn = norm(ingr)
+            # Filtro "só saudáveis": nenhum alerta da lupa, Nutri-Score até C, sem gordura hidrogenada
+            # e sem açúcar como primeiro ingrediente.
+            if al or ns in ('d', 'e') or re.search(NAO_SAUDAVEL, texto): continue
+            if re.search(r'gordura (vegetal )?hidrogenad|parcialmente hidrogenad', ingn): continue
+            if re.match(r'\s*(ingredientes:?\s*)?(acucar|xarope|glicose|maltodextrina)', ingn): continue
             nova = p.get('nova_group') if p.get('nova_group') in (1, 2, 3, 4) else None
             pont = len(al) * 10 + ('abcde'.index(ns) * 2 if ns else 4) + (2 if nova == 4 else 0) + min(p.get('additives_n') or 0, 10) * 0.4 + t100['sodioMg'] / 1000
             porcao = tabela(n, '_serving')
+            nova_ = p.get('nova_group')
+            selos = []
+            n_ingr = len([x for x in re.split(r',|;|\(', ingn) if x.strip()]) if ingn else 99
+            if nova_ in (1, 2) or (n_ingr <= 4 and not (p.get('additives_n') or 0)): selos.append('simples')
+            if porcao['kcal'] is not None and (porcao['proteinas'] or 0) >= 5: selos.append('proteina')
+            if porcao['kcal'] is not None and (porcao['fibras'] or 0) >= 2.5: selos.append('fibras')
+            if re.search(EDULCORANTE, ingn + ' ' + norm(nomep)): selos.append('edulcorante')
             lista.append((pont, chave, {
                 'codigo': p['code'], 'nome': nomep[:90], 'marca': marca,
                 'quantidade': (p.get('quantity') or '').strip()[:30], 'porcao': porcao_txt(p.get('serving_size') or ''),
                 'liquido': c['liquido'], 'por100': t100, 'porPorcao': porcao if porcao['kcal'] is not None else None,
-                'alertas': al, 'nutriscore': ns, 'nova': nova, 'aditivos': p.get('additives_n'),
-                'ingredientes': (p.get('ingredients_text_pt') or p.get('ingredients_text') or '').strip()[:600],
+                'alertas': al, 'selos': selos, 'nutriscore': ns, 'nova': nova, 'aditivos': p.get('additives_n'),
+                'ingredientes': ingr[:600],
                 'atualizadoEm': time.strftime('%Y-%m-%d', time.gmtime(p.get('last_modified_t') or 0)),
                 'foto': f"mercado/{p['code']}.jpg", 'fotoOrigem': p['image_front_small_url'],
             }))
@@ -233,6 +271,10 @@ def montar(cache):
             prod.pop('fotoOrigem', None)
             usados_img.add(arq.name); chaves.add(chave); por_marca[m] = por_marca.get(m, 0) + 1
             escolhidos.append(prod)
+        if len(escolhidos) < MIN_POR_CATEGORIA:
+            print(f"{c['nome']}: só {len(escolhidos)} saudáveis, categoria fora", flush=True)
+            for prod in escolhidos: usados_img.discard(prod['codigo'] + '.jpg')
+            continue
         saida.append({'id': c['id'], 'nome': c['nome'], 'liquido': c['liquido'], 'totalAnalisados': len(lista), 'produtos': escolhidos})
         print(f"{c['nome']}: {len(lista)} com dados completos, {len(escolhidos)} no mercado", flush=True)
     for f in pasta_img.glob('*.jpg'):

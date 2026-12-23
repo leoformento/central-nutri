@@ -2,18 +2,24 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { ShoppingBasket, Search, Info, ExternalLink } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { normalizar, fmtNum } from '../lib/format'
-import { MERCADO, type Produto, type CategoriaMercado, type Alerta } from '../data/mercado'
+import { MERCADO, type Produto, type CategoriaMercado, type Selo } from '../data/mercado'
 import { PageHeader, Modal, Vazio, cx } from '../components/ui'
 
-const ROTULO_ALERTA: Record<Alerta, string> = { acucar: 'açúcar', 'gordura-saturada': 'gordura saturada', sodio: 'sódio' }
+const SELOS: Record<Selo, { rotulo: string; dica: string; classe: string }> = {
+  simples: { rotulo: 'Composição simples', dica: 'Poucos ingredientes, sem aditivos ou pouco processado (NOVA 1 ou 2).', classe: 'bg-salvia text-oliva-escuro' },
+  proteina: { rotulo: 'Fonte de proteínas', dica: '5 g ou mais de proteínas na porção do rótulo.', classe: 'bg-oliva text-creme' },
+  fibras: { rotulo: 'Fonte de fibras', dica: '2,5 g ou mais de fibras na porção do rótulo.', classe: 'bg-manteiga text-grafite' },
+  edulcorante: { rotulo: 'Com edulcorante', dica: 'Tem adoçante (sucralose, estévia, eritritol, maltitol…).', classe: 'border border-linha bg-white text-grafite-2' },
+}
+const ORDEM_SELOS: Selo[] = ['simples', 'proteina', 'fibras', 'edulcorante']
 const COR_NS: Record<string, string> = { a: '#1e8f4e', b: '#7ac143', c: '#f5c400', d: '#ef7d00', e: '#e63e11' }
 const dataBR = (iso: string) => iso.split('-').reverse().join('/')
 
-function Lupa({ alertas }: { alertas: Alerta[] }) {
-  if (!alertas.length) return <span className="inline-flex items-center rounded-md bg-salvia px-1.5 py-0.5 text-[11px] font-bold text-oliva-escuro">Sem alerta</span>
+function Selos({ selos }: { selos: Selo[] }) {
+  if (!selos.length) return <span />
   return (
     <span className="inline-flex flex-wrap gap-1">
-      {alertas.map(a => <span key={a} className="inline-flex items-center rounded-md bg-grafite px-1.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-white">Alto em {ROTULO_ALERTA[a]}</span>)}
+      {ORDEM_SELOS.filter(x => selos.includes(x)).map(x => <span key={x} title={SELOS[x].dica} className={cx('inline-flex items-center rounded-md px-1.5 py-0.5 text-[10.5px] font-bold', SELOS[x].classe)}>{SELOS[x].rotulo}</span>)}
     </span>
   )
 }
@@ -83,7 +89,7 @@ function CardProduto({ p, abrir }: { p: Produto; abrir: () => void }) {
         <p className="line-clamp-2 text-[13.5px] font-semibold leading-snug">{p.nome}</p>
         <p className="num mt-0.5 text-[12px] text-grafite-2">{g(p.por100.kcal, 0)} kcal · {g(p.por100.proteinas)} g prot. · {g(p.por100.sodioMg, 0)} mg sódio <span className="text-grafite-2/70">/100 {p.liquido ? 'ml' : 'g'}</span></p>
       </div>
-      <div className="mt-auto flex items-center justify-between gap-1 px-0.5"><Lupa alertas={p.alertas} /><NutriScore nota={p.nutriscore} /></div>
+      <div className="mt-auto flex items-end justify-between gap-1 px-0.5"><Selos selos={p.selos} /><NutriScore nota={p.nutriscore} /></div>
     </button>
   )
 }
@@ -100,7 +106,8 @@ export default function Mercado() {
   const { param } = useApp()
   const [cat, setCat] = useState<string>(() => MERCADO.categorias.find(c => c.id === param)?.id ?? MERCADO.categorias[0].id)
   const [busca, setBusca] = useState('')
-  const [soSemAlerta, setSoSemAlerta] = useState(false)
+  const [filtros, setFiltros] = useState<Selo[]>([])
+  const [semEdulcorante, setSemEdulcorante] = useState(false)
   const [aberto, setAberto] = useState<{ p: Produto; c: CategoriaMercado } | null>(null)
   const [comoEscolhemos, setComoEscolhemos] = useState(false)
 
@@ -109,20 +116,21 @@ export default function Mercado() {
     const base = termo
       ? MERCADO.categorias.flatMap(c => c.produtos.map(p => ({ p, c }))).filter(({ p, c }) => normalizar(`${p.nome} ${p.marca} ${c.nome}`).includes(termo))
       : (MERCADO.categorias.find(c => c.id === cat)?.produtos ?? []).map(p => ({ p, c: MERCADO.categorias.find(c => c.id === cat)! }))
-    return soSemAlerta ? base.filter(x => !x.p.alertas.length) : base
-  }, [termo, cat, soSemAlerta])
+    return base.filter(({ p }) => filtros.every(f => p.selos.includes(f)) && !(semEdulcorante && p.selos.includes('edulcorante')))
+  }, [termo, cat, filtros, semEdulcorante])
   const atual = MERCADO.categorias.find(c => c.id === cat)!
 
   return (
     <div className="space-y-5">
-      <PageHeader titulo="Mercado Saudável" subtitulo={`${MERCADO.total} produtos industrializados vendidos no Brasil, em ${MERCADO.categorias.length} categorias, com foto e tabela nutricional. Em cada categoria, as opções mais saudáveis aparecem primeiro.`} icon={<ShoppingBasket className="size-6" />} tom="salvia" />
+      <PageHeader titulo="Mercado Saudável" subtitulo={`${MERCADO.total} industrializados saudáveis vendidos no Brasil, em ${MERCADO.categorias.length} categorias, com foto e tabela nutricional. Nenhum tem selo “Alto em” na frente da embalagem.`} icon={<ShoppingBasket className="size-6" />} tom="salvia" />
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full sm:w-auto sm:min-w-[220px] sm:flex-1">
+        <div className="relative w-full">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-grafite-2" aria-hidden />
-          <input type="search" aria-label="Buscar produto ou marca" placeholder="Buscar produto ou marca em todas as categorias" className="field" style={{ paddingLeft: 38 }} value={busca} onChange={e => setBusca(e.target.value)} />
+          <input type="search" aria-label="Buscar produto ou marca" placeholder="Buscar produto ou marca" className="field" style={{ paddingLeft: 38 }} value={busca} onChange={e => setBusca(e.target.value)} />
         </div>
-        <Chip ativo={soSemAlerta} onClick={() => setSoSemAlerta(v => !v)}>Só sem alerta</Chip>
+        {(['simples', 'proteina', 'fibras'] as Selo[]).map(f => <Chip key={f} ativo={filtros.includes(f)} onClick={() => setFiltros(v => v.includes(f) ? v.filter(x => x !== f) : [...v, f])}>{SELOS[f].rotulo}</Chip>)}
+        <Chip ativo={semEdulcorante} onClick={() => setSemEdulcorante(v => !v)}>Sem edulcorante</Chip>
         <button type="button" onClick={() => setComoEscolhemos(true)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-oliva hover:bg-salvia/60 cursor-pointer"><Info className="size-4" /> Como escolhemos</button>
       </div>
 
@@ -137,7 +145,7 @@ export default function Mercado() {
         <p className="num text-sm text-grafite-2">{lista.length} {lista.length === 1 ? 'produto' : 'produtos'}</p>
       </div>
 
-      {lista.length === 0 ? <Vazio titulo="Nenhum produto encontrado" texto="Tente outro nome ou marca, ou desligue o filtro “Só sem alerta”." /> : (
+      {lista.length === 0 ? <Vazio titulo="Nenhum produto encontrado" texto="Tente outro nome ou marca, ou desligue algum filtro." /> : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
           {lista.map(({ p, c }) => <CardProduto key={c.id + p.codigo} p={p} abrir={() => setAberto({ p, c })} />)}
         </div>
@@ -154,7 +162,7 @@ export default function Mercado() {
               <Foto p={p} grande />
               <p className="text-[13px]"><span className="font-semibold">{p.marca}</span>{p.quantidade && <> · {p.quantidade}</>}</p>
               <p className="text-[12.5px] text-grafite-2">{c.nome}</p>
-              <div className="flex flex-wrap items-center gap-1.5"><Lupa alertas={p.alertas} /><NutriScore nota={p.nutriscore} />{p.nova && <span title="Classificação NOVA (grau de processamento)" className="rounded-md bg-creme-2 px-1.5 py-0.5 text-[11px] font-bold">NOVA {p.nova}</span>}</div>
+              <div className="flex flex-wrap items-center gap-1.5"><Selos selos={p.selos} /><NutriScore nota={p.nutriscore} />{p.nova && <span title="Classificação NOVA (grau de processamento)" className="rounded-md bg-creme-2 px-1.5 py-0.5 text-[11px] font-bold">NOVA {p.nova}</span>}</div>
             </div>
             <div className="space-y-4">
               <TabelaNutricional p={p} />
@@ -168,13 +176,16 @@ export default function Mercado() {
       <Modal aberto={comoEscolhemos} onFechar={() => setComoEscolhemos(false)} titulo="Como escolhemos os produtos">
         <div className="space-y-3 text-[14px] leading-relaxed">
           <p>Os produtos vêm do <strong>Open Food Facts</strong>, um banco aberto e colaborativo. Entram só os que têm foto, marca e tabela nutricional completa. Valores impossíveis para a categoria são descartados como erro de cadastro.</p>
-          <p>Em cada categoria, a ordem vai do mais saudável para o menos:</p>
-          <ol className="list-decimal space-y-1 pl-5">
-            <li><strong>Alertas “Alto em”</strong> da rotulagem frontal da ANVISA, por 100 g (ou 100 ml): açúcar adicionado a partir de 15 g (7,5 g), gordura saturada a partir de 6 g (3 g) e sódio a partir de 600 mg (300 mg). Quando o açúcar adicionado não está informado, usamos os açúcares totais, exceto em alimentos com açúcar natural (leites, iogurtes, sucos, frutas). Em azeites, castanhas e pasta de amendoim, a gordura saturada é do próprio alimento e não conta como alerta.</li>
-            <li><strong>Nutri-Score</strong> (A a E), quando informado.</li>
-            <li><strong>Grau de processamento</strong> (NOVA) e número de aditivos.</li>
-          </ol>
-          <p>Mostramos até 16 produtos por categoria e no máximo 3 da mesma marca. É uma seleção para orientar escolhas, não uma lista de todos os produtos à venda. Os alertas aqui são calculados a partir dos dados do banco e podem não coincidir com o rótulo impresso.</p>
+          <p>Só ficam os industrializados <strong>saudáveis</strong>:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li><strong>Nenhum alerta “Alto em”</strong> da rotulagem frontal da ANVISA, por 100 g (ou 100 ml): açúcar adicionado a partir de 15 g (7,5 g), gordura saturada a partir de 6 g (3 g) e sódio a partir de 600 mg (300 mg). Em azeites, castanhas, pastas de oleaginosas e homus, a gordura é do próprio alimento e não conta.</li>
+            <li><strong>Nutri-Score até C</strong>, quando informado.</li>
+            <li><strong>Sem gordura hidrogenada</strong> e <strong>sem açúcar como primeiro ingrediente</strong>.</li>
+            <li>Ficam de fora grupos tipicamente ultraprocessados e pouco nutritivos: recheados, salgadinhos, embutidos (presunto, salsicha, linguiça), achocolatados, empanados e instantâneos.</li>
+          </ul>
+          <p>Dentro de cada categoria, a ordem considera o Nutri-Score, o grau de processamento (NOVA), os aditivos e o sódio.</p>
+          <p><strong>Selos:</strong> composição simples (poucos ingredientes, sem aditivos ou NOVA 1–2); fonte de proteínas (5 g ou mais na porção); fonte de fibras (2,5 g ou mais na porção); com edulcorante (tem adoçante, de qualquer tipo).</p>
+          <p>Mostramos até 16 produtos por categoria e no máximo 3 da mesma marca. É uma seleção para orientar escolhas, não uma lista de todos os produtos à venda, e não substitui a orientação individual. Os critérios usam os dados do banco e podem não coincidir com o rótulo impresso.</p>
         </div>
       </Modal>
     </div>
