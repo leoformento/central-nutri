@@ -118,8 +118,8 @@ export default function Eventos() {
         </div>
       </PageHeader>
 
-      <Aviso titulo="Datas e valores a confirmar">
-        Organizadores mudam datas, lotes e valores. Os dados abaixo foram levantados por busca na web e <strong>não foram conferidos diretamente nos sites oficiais</strong>. Antes de se inscrever ou comprar passagem, confira no link oficial de cada evento.
+      <Aviso titulo="Confira sempre no link oficial">
+        {BASE_EVENTOS.metodo} Organizadores mudam datas, lotes e valores. “Confirmado” quer dizer que a data e o local foram vistos no site oficial na data da verificação; “A confirmar” ainda não.
       </Aviso>
 
       {(alertas.length > 0 || mudancas.length > 0) && (
