@@ -1,8 +1,217 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-21",
-  "metodo": "Acervo inicial com estudos de referência por área, escolhidos manualmente. Os dados bibliográficos foram conferidos em registros indexados (PubMed e páginas das revistas) por busca na web em 21/12/2026. Os resumos em português são rascunhos e aguardam validação da equipe técnica.",
+  "atualizadoEm": "2026-12-23",
+  "metodo": "Acervo inicial com estudos de referência por área, escolhidos manualmente, mais as publicações novas trazidas pela curadoria semanal (busca no PubMed e no medRxiv, DOIs conferidos no Crossref). Os resumos em português são escritos a partir do resumo original de cada artigo e ficam como rascunho até a validação da equipe técnica.",
   "artigos": [
+    {
+      "id": "direct-plus-triptofano-2026",
+      "tituloOriginal": "Mediterranean diets shift gastrointestinal tryptophan metabolism toward the serotonin pathway with responses linked to gut microbiome composition; insights from the DIRECT-PLUS trial",
+      "tituloPT": "Dietas mediterrâneas desviam o metabolismo intestinal do triptofano para a via da serotonina, com respostas ligadas à microbiota: dados do ensaio DIRECT-PLUS",
+      "autores": "Kamer O, Rinott E, Dong D, et al.",
+      "revista": "Gut Microbes",
+      "publicadoEm": "2026-12",
+      "citacao": "Gut Microbes. 2026;18(1). PMID 43221860",
+      "doi": "10.1080/19490976.2026.2779946",
+      "area": "intestinal",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Análise secundária do ensaio DIRECT-PLUS, de 18 meses, com 294 adultos com obesidade abdominal ou dislipidemia randomizados para diretrizes de alimentação saudável, dieta mediterrânea ou dieta mediterrânea \"verde\". Os autores mediram nas fezes aminoácidos aromáticos e 50 metabólitos derivados, analisaram a microbiota por metagenômica e avaliaram gordura hepática, marcadores no sangue e adiposidade no início, aos 6 e aos 18 meses.",
+      "achados": [
+        "As duas dietas mediterrâneas desviaram o metabolismo do triptofano para a via da serotonina, associada a um perfil metabólico mais favorável; a via da quinurenina se associou a um perfil menos favorável.",
+        "Análises exploratórias sugerem que esse desvio pode ter mediado parte da melhora do IMC.",
+        "A composição da microbiota pareceu modificar a resposta: algumas espécies de Oscillospiraceae e Lachnospiraceae se associaram a desvios maiores para a via da serotonina, que persistiram até 18 meses."
+      ],
+      "limitacoes": [
+        "Análise secundária e em parte exploratória de um ensaio cujo desfecho principal era outro.",
+        "Os próprios autores pedem validação dos mecanismos.",
+        "As associações com a microbiota não provam causa e efeito."
+      ],
+      "aplicacoes": [
+        "Reforça o padrão mediterrâneo, com fibras e oleaginosas, em adultos com obesidade abdominal ou dislipidemia. A parte da microbiota ainda é hipótese, não base para condutas individuais."
+      ],
+      "tags": [
+        "dieta mediterrânea",
+        "microbiota",
+        "triptofano",
+        "serotonina",
+        "DIRECT-PLUS",
+        "obesidade abdominal"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-23",
+      "verificadoEm": "2026-12-23"
+    },
+    {
+      "id": "polifenois-recuperacao-2026",
+      "tituloOriginal": "Effects of polyphenol-rich food supplementation on post-exercise recovery in team sport athletes: a systematic review and three-level meta-analysis",
+      "tituloPT": "Efeitos da suplementação com alimentos ricos em polifenóis na recuperação pós-exercício em atletas de esportes coletivos: revisão sistemática e metanálise de três níveis",
+      "autores": "Wang T, Li J, Zhang Y, et al.",
+      "revista": "Journal of the International Society of Sports Nutrition",
+      "publicadoEm": "2026-12",
+      "citacao": "J Int Soc Sports Nutr. 2026. PMID 43215965",
+      "doi": "10.1080/15502783.2026.2759423",
+      "area": "esportiva",
+      "desenho": "rs-ma",
+      "situacao": "publicado",
+      "resumo": "Metanálise de 13 ensaios randomizados controlados por placebo, com 187 atletas de esportes coletivos (175 homens e 12 mulheres), sobre alimentos, bebidas, concentrados ou extratos ricos em polifenóis e a recuperação após o exercício.",
+      "achados": [
+        "Efeito positivo, mas não significativo, na recuperação do salto com contramovimento (g = 0,61; IC 95% −0,18 a 1,41).",
+        "Redução pequena e não significativa da dor muscular tardia (g = −0,20; IC 95% −0,44 a 0,04).",
+        "Sem efeito significativo em creatina quinase, interleucina-6, capacidade antioxidante total, salto vertical e força isométrica máxima.",
+        "Houve efeito positivo no salto com contramovimento entre 12 e 24 horas após o exercício."
+      ],
+      "limitacoes": [
+        "Certeza da evidência baixa a muito baixa (GRADE).",
+        "Poucos estudos e amostras pequenas, quase só com homens.",
+        "Intervalos de confiança e de predição amplos."
+      ],
+      "aplicacoes": [
+        "Alimentos ricos em polifenóis podem ser considerados um complemento, não uma estratégia de recuperação estabelecida. Os achados não se aplicam com segurança a atletas mulheres."
+      ],
+      "tags": [
+        "polifenóis",
+        "recuperação",
+        "esportes coletivos",
+        "dor muscular tardia",
+        "suplementação"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-23",
+      "verificadoEm": "2026-12-23"
+    },
+    {
+      "id": "carboidrato-futebol-2026",
+      "tituloOriginal": "Effects of higher-carbohydrate feeding on high-speed running and sprint output during a pre-season training microcycle in professional male footballers: a single-blind, placebo-controlled, randomized crossover trial",
+      "tituloPT": "Efeitos de maior ingestão de carboidrato na corrida em alta velocidade e nos sprints durante um microciclo de pré-temporada em jogadores profissionais de futebol: ensaio cruzado, randomizado, simples-cego e controlado por placebo",
+      "autores": "Ljung P, Fransson D, Pettersson S.",
+      "revista": "Journal of the International Society of Sports Nutrition",
+      "publicadoEm": "2026-12",
+      "citacao": "J Int Soc Sports Nutr. 2026;23(1):2780794. PMID 43209256",
+      "doi": "10.1080/15502783.2026.2780794",
+      "area": "esportiva",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Dezessete jogadores profissionais de futebol (15 completaram) seguiram uma dieta com meta de 4 g/kg/dia de carboidrato. Nos dias de treino, receberam bebidas com mais 3 g/kg de carboidrato (meta de 7 g/kg) ou placebo, em dois períodos de pré-temporada (9 e 7 dias), sem intervalo entre eles. A carga externa de treino foi medida por GPS.",
+      "achados": [
+        "O consumo extra de carboidrato confirmado foi, em média, 2,6 g/kg por dia de treino.",
+        "Com mais carboidrato, a distância em sprint foi 12 m maior por sessão (IC 95% 2,2 a 21,8) e o número de sprints, 0,99 maior (IC 95% 0,26 a 1,72).",
+        "A distância em alta velocidade foi 35 m maior, sem significância estatística (IC 95% −7 a 78).",
+        "Não houve diferença clara no salto, na percepção de esforço nem na recuperação percebida."
+      ],
+      "limitacoes": [
+        "Amostra pequena, só homens, sem período de washout entre as fases.",
+        "Aumentaram juntos o carboidrato e a energia total, então não dá para isolar o efeito do carboidrato.",
+        "O desfecho principal foi definido depois do estudo (post hoc), e não se sabe se o efeito se repete em jogos."
+      ],
+      "aplicacoes": [
+        "Apoia a orientação de garantir carboidrato suficiente nos dias de treino intenso de jogadores de futebol, já que muitos consomem menos do que o recomendado."
+      ],
+      "tags": [
+        "carboidrato",
+        "futebol",
+        "sprint",
+        "pré-temporada",
+        "disponibilidade de carboidrato"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-23",
+      "verificadoEm": "2026-12-23"
+    },
+    {
+      "id": "cafe-da-manha-criancas-2026",
+      "tituloOriginal": "Breakfast Habits, Anthropometric Status, and Cognitive Outcomes Among Children Aged 2-10 Years in Low- and Middle-Income Countries: A Systematic Review and Meta-Analysis",
+      "tituloPT": "Hábito de tomar café da manhã, estado antropométrico e cognição em crianças de 2 a 10 anos de países de baixa e média renda: revisão sistemática e metanálise",
+      "autores": "Werdaningtyas R, Osei MA, Agure E, et al.",
+      "revista": "Maternal & Child Nutrition",
+      "publicadoEm": "2026-12",
+      "citacao": "Matern Child Nutr. 2026;22(4). PMID 43202636",
+      "doi": "10.1111/mcn.70316",
+      "area": "materno-infantil",
+      "desenho": "rs-ma",
+      "situacao": "publicado",
+      "resumo": "Revisão de 37 estudos (28 sobre antropometria e 9 sobre cognição) com crianças de 2 a 10 anos em países de baixa e média renda, comparando quem toma café da manhã com regularidade e quem não toma.",
+      "achados": [
+        "Não tomar café da manhã com regularidade se associou a mais chance de sobrepeso ou obesidade (OR 1,52; IC 95% 1,35–1,71) e de obesidade abdominal (OR 1,83; IC 95% 1,32–2,53).",
+        "Também se associou a mais chance de baixo peso (OR 2,04; IC 95% 1,46–2,84), ou seja, às duas formas de má nutrição.",
+        "Nos 9 estudos sobre cognição, o café da manhã regular tendeu a se associar a melhor raciocínio, memória, QI e desempenho escolar."
+      ],
+      "limitacoes": [
+        "A maioria dos estudos é transversal: mostra associação, não causa.",
+        "A cognição foi analisada de forma narrativa, sem metanálise.",
+        "Os resultados são de países de baixa e média renda e podem não valer para outros contextos."
+      ],
+      "aplicacoes": [
+        "Apoia incluir o café da manhã regular na avaliação e na orientação alimentar de crianças, sem tratá-lo como solução isolada para o peso."
+      ],
+      "tags": [
+        "café da manhã",
+        "crianças",
+        "obesidade infantil",
+        "baixo peso",
+        "cognição",
+        "dupla carga de má nutrição"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-23",
+      "verificadoEm": "2026-12-23"
+    },
+    {
+      "id": "prescricao-alimentos-diabetes-2026",
+      "tituloOriginal": "A healthy food prescription incentive program did not improve glycemia in adults with diabetes and food insecurity: A pragmatic randomized controlled trial",
+      "tituloPT": "Programa de incentivo financeiro para alimentos saudáveis não melhorou a glicemia de adultos com diabetes em insegurança alimentar: ensaio randomizado pragmático",
+      "autores": "Olstad DL, et al.",
+      "revista": "medRxiv",
+      "publicadoEm": "2026-12",
+      "citacao": "medRxiv. 2026 (preprint)",
+      "doi": "10.64898/2026.12.16.26370574",
+      "area": "saude-publica",
+      "desenho": "preprint",
+      "situacao": "preprint",
+      "resumo": "Preprint, ainda sem revisão por pares. Ensaio pragmático no Canadá com 596 adultos com diabetes tipo 2 em insegurança alimentar (73 indígenas). Todos receberam uma \"prescrição\" de alimentos saudáveis; metade recebeu também um incentivo semanal de CAD 10,50 por pessoa da casa para comprar alimentos saudáveis no supermercado, por 12 meses.",
+      "achados": [
+        "Não houve diferença na hemoglobina glicada ao fim da intervenção (β −0,06; IC 95% −0,29 a 0,16).",
+        "Também não houve diferença em outros marcadores clínicos, no uso de medicamentos nem na insegurança alimentar.",
+        "A frutosamina foi menor no grupo incentivo aos 6 meses, e houve algum indício de diferença na hemoglobina glicada 6 meses após o fim do programa."
+      ],
+      "limitacoes": [
+        "Preprint: os resultados podem mudar depois da revisão por pares.",
+        "O valor do incentivo e o contexto canadense podem limitar a aplicação em outros países."
+      ],
+      "aplicacoes": [
+        "Sugere que apenas dar dinheiro para alimentos saudáveis pode não bastar para melhorar o controle glicêmico. Útil para discutir políticas de segurança alimentar no cuidado do diabetes."
+      ],
+      "tags": [
+        "preprint",
+        "diabetes",
+        "insegurança alimentar",
+        "prescrição de alimentos",
+        "política pública",
+        "hemoglobina glicada"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-23",
+      "verificadoEm": "2026-12-23"
+    },
     {
       "id": "direct-2018",
       "tituloOriginal": "Primary care-led weight management for remission of type 2 diabetes (DiRECT): an open-label, cluster-randomised trial",
@@ -30,8 +239,18 @@
         "Embasa a conversa sobre perda de peso significativa como estratégia de remissão no diabetes tipo 2 recente, sempre em conjunto com a equipe médica.",
         "Reforça a importância do acompanhamento estruturado na fase de manutenção do peso."
       ],
-      "tags": ["diabetes", "remissão", "perda de peso", "dieta de muito baixa caloria", "atenção primária"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "diabetes",
+        "remissão",
+        "perda de peso",
+        "dieta de muito baixa caloria",
+        "atenção primária"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -61,8 +280,18 @@
         "Apoia o uso do padrão alimentar mediterrâneo, com azeite extravirgem e oleaginosas, na prevenção cardiovascular de pessoas de alto risco.",
         "Útil para discutir padrões alimentares em vez de nutrientes isolados."
       ],
-      "tags": ["dieta mediterrânea", "cardiovascular", "azeite", "oleaginosas", "prevenção"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "dieta mediterrânea",
+        "cardiovascular",
+        "azeite",
+        "oleaginosas",
+        "prevenção"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -92,8 +321,18 @@
         "Embasa metas de proteína total por volta de 1,6 g/kg/dia para quem busca hipertrofia com treino resistido.",
         "Mostra que o suplemento só é útil se a dieta não atingir a meta de proteína."
       ],
-      "tags": ["proteína", "hipertrofia", "treino resistido", "suplementação", "whey"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "proteína",
+        "hipertrofia",
+        "treino resistido",
+        "suplementação",
+        "whey"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -123,8 +362,18 @@
         "Investigar baixa disponibilidade de energia em atletas com alterações menstruais, lesões ósseas de repetição ou queda de desempenho.",
         "Trabalhar em equipe multiprofissional (médico, nutricionista, psicólogo, treinador)."
       ],
-      "tags": ["REDs", "RED-S", "disponibilidade energética", "atleta", "tríade da mulher atleta"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "REDs",
+        "RED-S",
+        "disponibilidade energética",
+        "atleta",
+        "tríade da mulher atleta"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -154,8 +403,17 @@
         "Apoia abordagens que trabalham sinais de fome e saciedade e a relação com o corpo, sem prometer efeito causal.",
         "Útil para discutir objetivos de cuidado além do peso."
       ],
-      "tags": ["comer intuitivo", "imagem corporal", "comportamento alimentar", "bem-estar"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "comer intuitivo",
+        "imagem corporal",
+        "comportamento alimentar",
+        "bem-estar"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -184,8 +442,18 @@
         "Embasa um plano alimentar individualizado, sem dieta \"específica para SOP\".",
         "Lembra de rastrear saúde metabólica e emocional e de usar linguagem sem estigma."
       ],
-      "tags": ["SOP", "síndrome dos ovários policísticos", "saúde da mulher", "diretriz", "resistência à insulina"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "SOP",
+        "síndrome dos ovários policísticos",
+        "saúde da mulher",
+        "diretriz",
+        "resistência à insulina"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -214,8 +482,17 @@
         "Embasou a mudança de recomendações: não adiar a introdução de alimentos alergênicos, com avaliação médica prévia nos bebês de alto risco.",
         "Útil na orientação da introdução alimentar junto à equipe pediátrica."
       ],
-      "tags": ["alergia alimentar", "amendoim", "introdução alimentar", "lactente"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "alergia alimentar",
+        "amendoim",
+        "introdução alimentar",
+        "lactente"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -244,8 +521,17 @@
       "aplicacoes": [
         "Embasa a promoção, a proteção e o apoio à amamentação no atendimento materno-infantil."
       ],
-      "tags": ["amamentação", "aleitamento materno", "saúde infantil", "Lancet"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "amamentação",
+        "aleitamento materno",
+        "saúde infantil",
+        "Lancet"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -274,8 +560,18 @@
       "aplicacoes": [
         "Hipótese a acompanhar: incluir alimentos fermentados pode influenciar a microbiota. Ainda não é base para prometer efeito anti-inflamatório."
       ],
-      "tags": ["microbiota", "fermentados", "fibras", "inflamação", "intestino"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "microbiota",
+        "fermentados",
+        "fibras",
+        "inflamação",
+        "intestino"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -303,8 +599,17 @@
       "aplicacoes": [
         "Ponto de partida para definir metas de proteína em idosos, ajustadas à função renal e ao quadro clínico."
       ],
-      "tags": ["idosos", "proteína", "sarcopenia", "envelhecimento"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "idosos",
+        "proteína",
+        "sarcopenia",
+        "envelhecimento"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -333,8 +638,17 @@
       "aplicacoes": [
         "Embasa a orientação de priorizar alimentos in natura e minimamente processados, em linha com o Guia Alimentar brasileiro."
       ],
-      "tags": ["ultraprocessados", "NOVA", "ingestão calórica", "ganho de peso"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "ultraprocessados",
+        "NOVA",
+        "ingestão calórica",
+        "ganho de peso"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -362,8 +676,17 @@
       "aplicacoes": [
         "A prescrição do medicamento é médica. O papel da nutrição é cuidar da qualidade da dieta, da ingestão de proteína, dos sintomas gastrointestinais e dos hábitos que ajudam a manter o resultado."
       ],
-      "tags": ["obesidade", "semaglutida", "GLP-1", "emagrecimento"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "obesidade",
+        "semaglutida",
+        "GLP-1",
+        "emagrecimento"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -391,8 +714,18 @@
       "aplicacoes": [
         "Reforça políticas e orientações para reduzir ultraprocessados, como as do Guia Alimentar para a População Brasileira."
       ],
-      "tags": ["ultraprocessados", "NOVA", "saúde pública", "mortalidade", "revisão guarda-chuva"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "ultraprocessados",
+        "NOVA",
+        "saúde pública",
+        "mortalidade",
+        "revisão guarda-chuva"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     },
@@ -419,8 +752,19 @@
       "aplicacoes": [
         "Ajuda a priorizar mensagens de saúde pública: aumentar integrais e frutas e reduzir sódio."
       ],
-      "tags": ["carga de doença", "GBD", "sódio", "grãos integrais", "frutas", "saúde pública"],
-      "validacao": { "status": "rascunho", "por": null, "em": null },
+      "tags": [
+        "carga de doença",
+        "GBD",
+        "sódio",
+        "grãos integrais",
+        "frutas",
+        "saúde pública"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
       "adicionadoEm": "2026-12-21",
       "verificadoEm": "2026-12-21"
     }

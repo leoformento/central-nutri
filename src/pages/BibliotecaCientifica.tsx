@@ -78,7 +78,7 @@ export function Cientifica({ inicial }: { inicial?: string }) {
           <div>
             <p className="flex items-center gap-2 text-sm font-semibold text-oliva-escuro"><CalendarClock className="size-[18px]" /> Resumo semanal</p>
             <h2 className="serif mt-1 text-[24px] leading-tight">{resumoSemana.length} {resumoSemana.length === 1 ? 'publicação adicionada' : 'publicações adicionadas'} na atualização de {dataBR(BASE_ARTIGOS.atualizadoEm)}</h2>
-            <p className="mt-1 text-[14px] text-grafite-2">Acervo inicial com estudos de referência em cada área. As próximas atualizações trarão publicações novas.</p>
+            <p className="mt-1 text-[14px] text-grafite-2">Inclui as publicações novas da curadoria semanal (PubMed e medRxiv). Os resumos ficam em rascunho até a validação da equipe.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <CopyButton texto={textoResumoSemanal(resumoSemana, BASE_ARTIGOS.atualizadoEm)} label="Copiar resumo" />
