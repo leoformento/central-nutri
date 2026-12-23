@@ -1,6 +1,9 @@
 """Mercado Saudável: baixa produtos do Open Food Facts (Brasil) e monta src/data/mercado.json.
 
-Uso:
+Uso (mercado atual, com os produtos do guia "Seu Mercado"):
+  python3 -I scripts/mercado.py guia CACHE_DIR PASTA_PDF   # PASTA_PDF tem guia.pdf e img/ (pdfimages)
+
+Seleção automática antiga (não usada hoje):
   python3 -I scripts/mercado.py baixar CACHE_DIR      # busca cada categoria (respeita o limite da API)
   python3 -I scripts/mercado.py montar CACHE_DIR      # filtra, ordena, baixa fotos e grava o JSON
 
@@ -188,9 +191,11 @@ def porcao_txt(t):
     """'1 portion (250 g)' -> '250 g'; '30g' -> '30 g'."""
     t = t.strip()
     m = re.search(r'\(([^()]*\d[^()]*)\)', t)
-    if m and re.search(r'portion|serving|por[cç][aã]o|unidade|fatia|colher|copo|x[ií]cara|pote|unit', t, re.I):
+    if m and re.search(r'portion|serving|por[cç][aã]o|unidade|fatia|colher|copo|x[ií]cara|pote|unit|glass|slice|taza|cup|biscoit|lata|piece|pacote', t, re.I):
         t = m.group(1)
+    t = re.sub(r'(\d)\s*gm\b', r'\1 g', t, flags=re.I)
     t = re.sub(r'(\d)\s*(g|ml|kg|l)\b', r'\1 \2', t, flags=re.I)
+    t = re.sub(r'(\d)\.0(?=\s|$)', r'\1', t)
     return t[:40]
 
 
@@ -290,7 +295,113 @@ def montar(cache):
     (RAIZ / 'src' / 'data' / 'mercado.json').write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
+
+def _liquido(q):
+    return bool(re.search(r'\d\s*(ml|l|litros?)\b', norm(q)))
+
+
+def guia(cache, pasta_pdf):
+    """Monta o mercado com os produtos do guia (scripts/mercado-guia.json).
+
+    Para cada código de barras, busca no Open Food Facts a tabela nutricional, os ingredientes,
+    o Nutri-Score e o NOVA. A foto é a do guia (recortes de fotos do Open Food Facts, CC BY-SA),
+    extraída com `pdfimages -j -p -f 5 -l 20 guia.pdf PASTA/i`. As fotos que o guia tirou de sites
+    de lojas ou marcas ("fotoPdf": false) são trocadas pela foto do Open Food Facts.
+    """
+    spec = json.loads((RAIZ / 'scripts' / 'mercado-guia.json').read_text())
+    cache.mkdir(parents=True, exist_ok=True)
+    pasta_img = RAIZ / 'public' / 'mercado'
+    for f in pasta_img.glob('*.jpg'): f.unlink()
+    pasta_img.mkdir(parents=True, exist_ok=True)
+    # Imagens do PDF por página, na ordem dos cartões (pdfimages repete a mesma imagem nos comparativos).
+    lista = subprocess.run(['pdfimages', '-list', '-f', '5', '-l', '20', str(pasta_pdf / 'guia.pdf')], capture_output=True, text=True).stdout.splitlines()[2:]
+    por_pagina = {}
+    for l in lista:
+        c = l.split()
+        pg, num, obj = int(c[0]), int(c[1]), c[10]
+        v = por_pagina.setdefault(pg, [])
+        if obj not in [o for o, _ in v]: v.append((obj, num))
+    cats, ordem = {}, []
+    for bloco in spec['categorias']:
+        if bloco['id'] not in cats:
+            cats[bloco['id']] = {'id': bloco['id'], 'nome': bloco['nome'], 'liquido': False, 'totalAnalisados': 0, 'produtos': []}
+            ordem.append(bloco['id'])
+        for i, item in enumerate(bloco['produtos']):
+            codigo, marca, nome = item[:3]
+            extra = item[3] if len(item) > 3 else {}
+            off = {}
+            if codigo:
+                arq = cache / f'prod-{codigo}.json'
+                if not arq.exists():
+                    r = curl(f'https://br.openfoodfacts.org/api/v2/product/{codigo}?fields={CAMPOS}')
+                    try:
+                        d = json.loads(r.stdout); arq.write_text(json.dumps(d))
+                    except Exception:
+                        d = {}
+                    time.sleep(1)
+                d = json.loads(arq.read_text()) if arq.exists() else {}
+                off = d.get('product') or {}
+            n = off.get('nutriments') or {}
+            vazio = dict.fromkeys(('kcal', 'carboidratos', 'acucares', 'acucaresAdicionados', 'proteinas', 'gorduras', 'saturadas', 'trans', 'fibras', 'sodioMg'))
+            t100 = tabela(n, '_100g')
+            if t100['kcal'] is None and 'por100' in extra: t100 = {**vazio, **extra['por100']}
+            tpp = tabela(n, '_serving')
+            if tpp['kcal'] is None: tpp = {**vazio, **extra['porPorcao']} if 'porPorcao' in extra else None
+            quantidade = (off.get('quantity') or extra.get('quantidade') or '').strip()[:30]
+            liquido = extra.get('liquido', _liquido(quantidade))
+            tem100 = t100['kcal'] is not None
+            al = alertas(t100, liquido, extra.get('acucarNatural', bloco.get('acucarNatural', cats[bloco['id']].get('acucarNatural', False)))) if tem100 else []
+            if extra.get('gorduraNatural') and 'gordura-saturada' in al: al.remove('gordura-saturada')
+            ingr = (off.get('ingredients_text_pt') or off.get('ingredients_text') or '').strip().replace('_', '')
+            ingn = norm(ingr)
+            selos = []
+            nova = off.get('nova_group') if off.get('nova_group') in (1, 2, 3, 4) else None
+            n_ingr = len([x for x in re.split(r',|;|\(', ingn) if x.strip()]) if ingn else 99
+            if nova in (1, 2) or (n_ingr <= 4 and not (off.get('additives_n') or 0)): selos.append('simples')
+            if tpp and (tpp.get('proteinas') or 0) >= 5: selos.append('proteina')
+            if tpp and (tpp.get('fibras') or 0) >= 2.5: selos.append('fibras')
+            if re.search(EDULCORANTE, ingn + ' ' + norm(nome)): selos.append('edulcorante')
+            ns = (off.get('nutriscore_grade') or '').lower()
+            ns = ns if len(ns) == 1 and ns in 'abcde' else None
+            pid = codigo or extra['id']
+            foto = ''
+            destino = pasta_img / f'{pid}.jpg'
+            if extra.get('fotoPdf', True):
+                obj, num = por_pagina[bloco['pagina']][i]
+                origem = pasta_pdf / 'img' / f"i-{bloco['pagina']:03d}-{num:03d}.jpg"
+                destino.write_bytes(origem.read_bytes()); foto = f'mercado/{pid}.jpg'
+            elif off.get('image_front_small_url'):
+                r = curl(off['image_front_small_url'], destino)
+                if r.returncode == 0 and destino.exists() and destino.stat().st_size > 1500: foto = f'mercado/{pid}.jpg'
+                else: destino.unlink(missing_ok=True)
+            cats[bloco['id']]['produtos'].append({
+                'codigo': codigo, 'id': pid, 'nome': nome, 'marca': marca, 'quantidade': quantidade,
+                'porcao': porcao_txt(off.get('serving_size') or extra.get('porcao') or ''),
+                'liquido': liquido, 'por100': t100 if tem100 else None, 'porPorcao': tpp,
+                'alertas': al, 'selos': selos, 'nutriscore': ns, 'nova': nova, 'aditivos': off.get('additives_n'),
+                'ingredientes': ingr[:600],
+                'atualizadoEm': time.strftime('%Y-%m-%d', time.gmtime(off['last_modified_t'])) if off.get('last_modified_t') else '',
+                'foto': foto, 'origemDados': extra.get('origemDados', 'Open Food Facts' if off else ''),
+            })
+            if not off and codigo: print('sem dados no Open Food Facts:', codigo, marca, nome, flush=True)
+    saida = [cats[i] for i in ordem]
+    for c in saida: c['totalAnalisados'] = len(c['produtos'])
+    dados = {
+        'atualizadoEm': time.strftime('%Y-%m-%d'),
+        'fonte': 'Open Food Facts (br.openfoodfacts.org)',
+        'fonteSelecao': spec['fonteSelecao'],
+        'licenca': 'Dados: Open Database License (ODbL). Fotos: Creative Commons BY-SA, recortadas no guia. Colaboradores do Open Food Facts.',
+        'categorias': saida,
+    }
+    indice = [{'id': c['id'], 'nome': c['nome'], 'termos': ' '.join(f"{p['nome']} {p['marca']}" for p in c['produtos'])} for c in saida]
+    (RAIZ / 'src' / 'data' / 'mercado-indice.json').write_text(json.dumps(indice, ensure_ascii=False) + '\n', encoding='utf-8')
+    (RAIZ / 'src' / 'data' / 'mercado.json').write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(sum(len(c['produtos']) for c in saida), 'produtos em', len(saida), 'categorias')
+
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or sys.argv[1] not in ('baixar', 'montar'):
+    if len(sys.argv) == 4 and sys.argv[1] == 'guia':
+        guia(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif len(sys.argv) == 3 and sys.argv[1] in ('baixar', 'montar'):
+        (baixar if sys.argv[1] == 'baixar' else montar)(Path(sys.argv[2]))
+    else:
         sys.exit(__doc__)
-    (baixar if sys.argv[1] == 'baixar' else montar)(Path(sys.argv[2]))

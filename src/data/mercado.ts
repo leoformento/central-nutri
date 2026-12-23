@@ -16,12 +16,13 @@ export interface Nutrientes {
 }
 export interface Produto {
   codigo: string
+  id: string
   nome: string
   marca: string
   quantidade: string
   porcao: string
   liquido: boolean
-  por100: Nutrientes
+  por100: Nutrientes | null
   porPorcao: Nutrientes | null
   alertas: Alerta[]
   selos: Selo[]
@@ -31,8 +32,9 @@ export interface Produto {
   ingredientes: string
   atualizadoEm: string
   foto: string
+  origemDados: string
 }
 export interface CategoriaMercado { id: string; nome: string; liquido: boolean; totalAnalisados: number; produtos: Produto[] }
 
-const base = dados as unknown as { atualizadoEm: string; fonte: string; licenca: string; categorias: CategoriaMercado[] }
+const base = dados as unknown as { atualizadoEm: string; fonte: string; fonteSelecao: string; licenca: string; categorias: CategoriaMercado[] }
 export const MERCADO = { ...base, total: base.categorias.reduce((s, c) => s + c.produtos.length, 0) }

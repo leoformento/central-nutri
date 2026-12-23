@@ -1,5 +1,30 @@
 # Mercado Saudável
 
+## Produtos atuais: guia “Seu Mercado”
+
+A aba mostra os 102 produtos do guia “Seu Mercado”, de Alice Vargas Nutricionista (@nutri.alicevargas), nos 15 corredores do guia.
+
+**Arquivos:**
+- `scripts/mercado-guia.json`: a lista de produtos, com código de barras, marca e nome.
+- `public/mercado/`: as fotos, recortadas do PDF.
+
+**De onde vêm as fotos:**
+- São recortes de fotos do Open Food Facts, sob licença CC BY-SA.
+- Duas fotos o guia tirou de sites de loja ou de marca: o arroz Vapza e o Natural Whey 500 g. Essas foram trocadas pela foto do Open Food Facts.
+
+**De onde vêm os dados:**
+- Tabela nutricional, ingredientes, Nutri-Score e NOVA vêm do Open Food Facts, pelo código de barras.
+- Naveia Barista e hambúrguer Madero não estão no banco. Eles têm só os valores do rótulo citados no guia.
+
+**Como atualizar:**
+
+```bash
+pdfimages -j -p -f 5 -l 20 PASTA/guia.pdf PASTA/img/i
+python3 -I scripts/mercado.py guia /tmp/off PASTA
+```
+
+## Seleção automática (antiga, não usada hoje)
+
 Produtos industrializados vendidos no Brasil, por categoria, com foto e tabela nutricional.
 
 ## De onde vêm os dados

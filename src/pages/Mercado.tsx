@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { ShoppingBasket, Search, Info, ExternalLink } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { normalizar, fmtNum } from '../lib/format'
-import { MERCADO, type Produto, type CategoriaMercado, type Selo } from '../data/mercado'
+import { MERCADO, type Produto, type CategoriaMercado, type Selo, type Alerta, type Nutrientes } from '../data/mercado'
 import { PageHeader, Modal, Vazio, cx } from '../components/ui'
 
 const SELOS: Record<Selo, { rotulo: string; dica: string; classe: string }> = {
@@ -12,6 +12,16 @@ const SELOS: Record<Selo, { rotulo: string; dica: string; classe: string }> = {
   edulcorante: { rotulo: 'Com edulcorante', dica: 'Tem adoçante (sucralose, estévia, eritritol, maltitol…).', classe: 'border border-linha bg-white text-grafite-2' },
 }
 const ORDEM_SELOS: Selo[] = ['simples', 'proteina', 'fibras', 'edulcorante']
+const ROTULO_ALERTA: Record<Alerta, string> = { acucar: 'açúcar adicionado', 'gordura-saturada': 'gordura saturada', sodio: 'sódio' }
+
+function Lupa({ alertas }: { alertas: Alerta[] }) {
+  if (!alertas.length) return null
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      {alertas.map(a => <span key={a} title="Calculado com os dados por 100 g ou 100 ml e os limites da rotulagem frontal da ANVISA" className="inline-flex items-center rounded-md bg-grafite px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Alto em {ROTULO_ALERTA[a]}</span>)}
+    </span>
+  )
+}
 const COR_NS: Record<string, string> = { a: '#1e8f4e', b: '#7ac143', c: '#f5c400', d: '#ef7d00', e: '#e63e11' }
 const dataBR = (iso: string) => iso.split('-').reverse().join('/')
 
@@ -33,7 +43,7 @@ function Foto({ p, grande }: { p: Produto; grande?: boolean }) {
   const [erro, setErro] = useState(false)
   return (
     <div className={cx('flex items-center justify-center overflow-hidden rounded-xl bg-white', grande ? 'h-56' : 'aspect-square')}>
-      {erro ? <ShoppingBasket className="size-8 text-linha" aria-hidden /> : (
+      {erro || !p.foto ? <ShoppingBasket className="size-8 text-linha" aria-hidden /> : (
         <img src={p.foto} alt={`Embalagem de ${p.nome}, ${p.marca}`} loading="lazy" decoding="async" onError={() => setErro(true)} className="max-h-full max-w-full object-contain p-2" />
       )}
     </div>
@@ -44,7 +54,7 @@ const g = (v: number | null, casas = 1) => (v == null ? '—' : fmtNum(v, v % 1 
 
 function TabelaNutricional({ p }: { p: Produto }) {
   const u = p.liquido ? 'ml' : 'g'
-  const linhas: [string, keyof Produto['por100'], string, number?][] = [
+  const linhas: [string, keyof Nutrientes, string, number?][] = [
     ['Valor energético', 'kcal', 'kcal', 0],
     ['Carboidratos', 'carboidratos', 'g'],
     ['Açúcares totais', 'acucares', 'g'],
@@ -57,21 +67,23 @@ function TabelaNutricional({ p }: { p: Produto }) {
     ['Sódio', 'sodioMg', 'mg', 0],
   ]
   const pp = p.porPorcao
+  const p100 = p.por100
+  if (!pp && !p100) return <p className="rounded-xl bg-creme-2 p-3 text-[13px]">Tabela nutricional não informada no Open Food Facts. Confira a embalagem.</p>
   return (
     <table className="w-full border-collapse text-[13.5px]">
       <caption className="mb-1 text-left text-[12px] font-semibold uppercase tracking-wide text-grafite-2">Tabela nutricional</caption>
       <thead>
         <tr className="border-y-2 border-grafite text-left">
           <th scope="col" className="py-1.5 font-semibold"></th>
-          <th scope="col" className="py-1.5 text-right font-semibold">100 {u}</th>
+          {p100 && <th scope="col" className="py-1.5 text-right font-semibold">100 {u}</th>}
           {pp && <th scope="col" className="py-1.5 pl-3 text-right font-semibold">Porção{p.porcao ? ` (${p.porcao})` : ''}</th>}
         </tr>
       </thead>
       <tbody>
-        {linhas.filter(([, k]) => p.por100[k] != null || pp?.[k] != null).map(([rot, k, un, casas]) => (
+        {linhas.filter(([, k]) => p100?.[k] != null || pp?.[k] != null).map(([rot, k, un, casas]) => (
           <tr key={k} className="border-b border-linha">
             <th scope="row" className={cx('py-1.5 text-left font-normal', (k === 'acucares' || k === 'saturadas' || k === 'trans' || k === 'acucaresAdicionados') && 'pl-3 text-grafite-2')}>{rot}</th>
-            <td className="num py-1.5 text-right">{g(p.por100[k], casas ?? 1)} {un}</td>
+            {p100 && <td className="num py-1.5 text-right">{g(p100[k], casas ?? 1)} {un}</td>}
             {pp && <td className="num py-1.5 pl-3 text-right">{g(pp[k], casas ?? 1)} {un}</td>}
           </tr>
         ))}
@@ -81,15 +93,23 @@ function TabelaNutricional({ p }: { p: Produto }) {
 }
 
 function CardProduto({ p, abrir }: { p: Produto; abrir: () => void }) {
+  const pp = p.porPorcao
+  const base = pp ?? p.por100
   return (
     <button type="button" onClick={abrir} className="card group flex flex-col gap-2 p-2.5 text-left transition hover:shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-oliva">
       <Foto p={p} />
       <div className="min-w-0 px-0.5">
-        <p className="truncate text-[11.5px] font-semibold uppercase tracking-wide text-grafite-2">{p.marca}</p>
+        <p className="truncate text-[11.5px] font-semibold uppercase tracking-wide text-grafite-2">{p.marca}{p.quantidade && <span className="font-normal normal-case tracking-normal"> · {p.quantidade}</span>}</p>
         <p className="line-clamp-2 text-[13.5px] font-semibold leading-snug">{p.nome}</p>
-        <p className="num mt-0.5 text-[12px] text-grafite-2">{g(p.por100.kcal, 0)} kcal · {g(p.por100.proteinas)} g prot. · {g(p.por100.sodioMg, 0)} mg sódio <span className="text-grafite-2/70">/100 {p.liquido ? 'ml' : 'g'}</span></p>
+        {base && (
+          <p className="num mt-1 flex items-baseline gap-1.5 text-[12px] text-grafite-2">
+            <span className="serif text-[20px] leading-none text-grafite">{g(base.kcal, 0)}</span> kcal
+            <span className={cx('rounded-md px-1.5 py-0.5 text-[11px] font-bold', (base.proteinas ?? 0) >= 5 ? 'bg-oliva text-creme' : 'bg-creme-2 text-grafite')}>{g(base.proteinas)} g prot.</span>
+          </p>
+        )}
+        {base && <p className="text-[11.5px] text-grafite-2">{pp ? `Porção ${p.porcao || ''}`.trim() : `Por 100 ${p.liquido ? 'ml' : 'g'}`}</p>}
       </div>
-      <div className="mt-auto flex items-end justify-between gap-1 px-0.5"><Selos selos={p.selos} /><NutriScore nota={p.nutriscore} /></div>
+      <div className="mt-auto flex flex-col gap-1 px-0.5"><Lupa alertas={p.alertas} /><div className="flex items-end justify-between gap-1"><Selos selos={p.selos} /><NutriScore nota={p.nutriscore} /></div></div>
     </button>
   )
 }
@@ -122,7 +142,7 @@ export default function Mercado() {
 
   return (
     <div className="space-y-5">
-      <PageHeader titulo="Mercado Saudável" subtitulo={`${MERCADO.total} industrializados saudáveis vendidos no Brasil, em ${MERCADO.categorias.length} categorias, com foto e tabela nutricional. Nenhum tem selo “Alto em” na frente da embalagem.`} icon={<ShoppingBasket className="size-6" />} tom="salvia" />
+      <PageHeader titulo="Mercado Saudável" subtitulo={`${MERCADO.total} produtos reais do supermercado, em ${MERCADO.categorias.length} corredores, com foto e tabela nutricional por 100 g e por porção. Os que têm selo “Alto em” aparecem marcados, para comparar.`} icon={<ShoppingBasket className="size-6" />} tom="salvia" />
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full">
@@ -147,12 +167,12 @@ export default function Mercado() {
 
       {lista.length === 0 ? <Vazio titulo="Nenhum produto encontrado" texto="Tente outro nome ou marca, ou desligue algum filtro." /> : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-          {lista.map(({ p, c }) => <CardProduto key={c.id + p.codigo} p={p} abrir={() => setAberto({ p, c })} />)}
+          {lista.map(({ p, c }) => <CardProduto key={c.id + p.id} p={p} abrir={() => setAberto({ p, c })} />)}
         </div>
       )}
 
       <p className="text-[12.5px] text-grafite-2">
-        Fotos e dados: <a href="https://br.openfoodfacts.org" target="_blank" rel="noreferrer" className="underline">Open Food Facts</a> e seus colaboradores ({MERCADO.licenca}), consultados em {dataBR(MERCADO.atualizadoEm)}. Os dados são colaborativos: confira sempre o rótulo da embalagem.
+        Seleção de produtos: {MERCADO.fonteSelecao}. Fotos e dados: <a href="https://br.openfoodfacts.org" target="_blank" rel="noreferrer" className="underline">Open Food Facts</a> e seus colaboradores ({MERCADO.licenca}), consultados em {dataBR(MERCADO.atualizadoEm)}. Os dados são colaborativos: confira sempre o rótulo da embalagem.
       </p>
 
       <Modal aberto={!!aberto} onFechar={() => setAberto(null)} titulo={aberto ? aberto.p.nome : ''} largura="max-w-2xl">
@@ -162,12 +182,14 @@ export default function Mercado() {
               <Foto p={p} grande />
               <p className="text-[13px]"><span className="font-semibold">{p.marca}</span>{p.quantidade && <> · {p.quantidade}</>}</p>
               <p className="text-[12.5px] text-grafite-2">{c.nome}</p>
-              <div className="flex flex-wrap items-center gap-1.5"><Selos selos={p.selos} /><NutriScore nota={p.nutriscore} />{p.nova && <span title="Classificação NOVA (grau de processamento)" className="rounded-md bg-creme-2 px-1.5 py-0.5 text-[11px] font-bold">NOVA {p.nova}</span>}</div>
+              <Lupa alertas={p.alertas} /><div className="flex flex-wrap items-center gap-1.5"><Selos selos={p.selos} /><NutriScore nota={p.nutriscore} />{p.nova && <span title="Classificação NOVA (grau de processamento)" className="rounded-md bg-creme-2 px-1.5 py-0.5 text-[11px] font-bold">NOVA {p.nova}</span>}</div>
             </div>
             <div className="space-y-4">
               <TabelaNutricional p={p} />
               {p.ingredientes && <div><p className="text-[12px] font-semibold uppercase tracking-wide text-grafite-2">Ingredientes</p><p className="mt-1 text-[13px] leading-relaxed">{p.ingredientes}</p></div>}
-              <p className="text-[12px] text-grafite-2">Código de barras {p.codigo} · dados atualizados no Open Food Facts em {dataBR(p.atualizadoEm)}. <a href={`https://br.openfoodfacts.org/produto/${p.codigo}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-oliva underline">Ver no Open Food Facts <ExternalLink className="size-3" /></a></p>
+              {p.codigo ? (
+                <p className="text-[12px] text-grafite-2">Código de barras {p.codigo}{p.atualizadoEm && <> · dados atualizados no Open Food Facts em {dataBR(p.atualizadoEm)}</>}. <a href={`https://br.openfoodfacts.org/produto/${p.codigo}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-oliva underline">Ver no Open Food Facts <ExternalLink className="size-3" /></a></p>
+              ) : <p className="text-[12px] text-grafite-2">Produto fora do Open Food Facts: valores parciais, do {p.origemDados}. Confira a embalagem.</p>}
             </div>
           </div>
         ) })()}
@@ -175,17 +197,11 @@ export default function Mercado() {
 
       <Modal aberto={comoEscolhemos} onFechar={() => setComoEscolhemos(false)} titulo="Como escolhemos os produtos">
         <div className="space-y-3 text-[14px] leading-relaxed">
-          <p>Os produtos vêm do <strong>Open Food Facts</strong>, um banco aberto e colaborativo. Entram só os que têm foto, marca e tabela nutricional completa. Valores impossíveis para a categoria são descartados como erro de cadastro.</p>
-          <p>Só ficam os industrializados <strong>saudáveis</strong>:</p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li><strong>Nenhum alerta “Alto em”</strong> da rotulagem frontal da ANVISA, por 100 g (ou 100 ml): açúcar adicionado a partir de 15 g (7,5 g), gordura saturada a partir de 6 g (3 g) e sódio a partir de 600 mg (300 mg). Em azeites, castanhas, pastas de oleaginosas e homus, a gordura é do próprio alimento e não conta.</li>
-            <li><strong>Nutri-Score até C</strong>, quando informado.</li>
-            <li><strong>Sem gordura hidrogenada</strong> e <strong>sem açúcar como primeiro ingrediente</strong>.</li>
-            <li>Ficam de fora grupos tipicamente ultraprocessados e pouco nutritivos: recheados, salgadinhos, embutidos (presunto, salsicha, linguiça), achocolatados, empanados e instantâneos.</li>
-          </ul>
-          <p>Dentro de cada categoria, a ordem considera o Nutri-Score, o grau de processamento (NOVA), os aditivos e o sódio.</p>
+          <p>Os produtos são os do guia <strong>“Seu Mercado”</strong>, de Alice Vargas Nutricionista: produtos reais do supermercado, organizados por corredor. Alguns são opções do dia a dia; outros (chocolates ao leite, cremes doces, maioneses) estão ali para comparar.</p>
+          <p>A tabela nutricional, os ingredientes, o Nutri-Score e o grau de processamento (NOVA) de cada produto vêm do <strong>Open Food Facts</strong>, pelo código de barras. Dois produtos que não estão no banco (Naveia Barista e hambúrguer Madero) têm só os valores que o guia leu no rótulo.</p>
+          <p><strong>Lupa “Alto em”:</strong> calculada com os dados por 100 g (ou 100 ml) e os limites da ANVISA: açúcar adicionado a partir de 15 g (7,5 g), gordura saturada a partir de 6 g (3 g) e sódio a partir de 600 mg (300 mg). Pode não coincidir com o rótulo impresso.</p>
           <p><strong>Selos:</strong> composição simples (poucos ingredientes, sem aditivos ou NOVA 1–2); fonte de proteínas (5 g ou mais na porção); fonte de fibras (2,5 g ou mais na porção); com edulcorante (tem adoçante, de qualquer tipo).</p>
-          <p>Mostramos até 16 produtos por categoria e no máximo 3 da mesma marca. É uma seleção para orientar escolhas, não uma lista de todos os produtos à venda, e não substitui a orientação individual. Os critérios usam os dados do banco e podem não coincidir com o rótulo impresso.</p>
+          <p>É material educativo e não substitui a orientação individual. Em caso de alergia ou intolerância, leia sempre o rótulo da embalagem comprada.</p>
         </div>
       </Modal>
     </div>
