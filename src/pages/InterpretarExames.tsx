@@ -4,8 +4,8 @@ import { useApp } from '../store/AppContext'
 import { usePersistentState } from '../lib/storage'
 import { fmtNum, parseNum } from '../lib/format'
 import type { Sexo } from '../lib/calc'
-import { FAIXAS_PADRAO, GRUPOS, FONTE_REFERENCIAS, type Faixa, type Grupo } from '../data/referencias-exames'
-import { Aviso, Button, Card, cx } from '../components/ui'
+import { FAIXAS_PADRAO, GRUPOS, type Faixa, type Grupo } from '../data/referencias-exames'
+import { Button, Card, cx } from '../components/ui'
 
 export { FAIXAS_PADRAO, GRUPOS, FONTE_REFERENCIAS } from '../data/referencias-exames'
 export type { Faixa } from '../data/referencias-exames'
@@ -61,7 +61,7 @@ export default function InterpretarExames() {
       <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="max-w-xl">
           <h2 className="text-[26px] leading-tight">Interpretar resultados</h2>
-          <p className="mt-1 text-grafite-2">Digite o valor que veio no exame. O resultado aparece na hora como <strong>baixo</strong>, <strong>normal</strong> ou <strong>alto</strong>, pelas faixas ideais da planilha de referências da equipe ({FAIXAS_PADRAO.length} exames).</p>
+          <p className="mt-1 text-grafite-2">Digite o valor que veio no exame. O resultado aparece na hora como <strong>baixo</strong>, <strong>normal</strong> ou <strong>alto</strong>, pelas faixas ideais da planilha de referências da equipe ({FAIXAS_PADRAO.length} exames). É um apoio, não um diagnóstico.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="grid grid-cols-2 gap-1 rounded-full border border-linha bg-creme p-1" role="radiogroup" aria-label="Sexo (muda as faixas de alguns exames)">
@@ -138,24 +138,10 @@ export default function InterpretarExames() {
 
       {Object.keys(ajustes).length > 0 && <Button variante="fantasma" tamanho="sm" icon={<RotateCcw className="size-4" />} onClick={() => { resetAjustes(); toast('Todas as faixas voltaram ao padrão.', 'info') }}>Restaurar todas as faixas</Button>}
 
-      <Aviso tom="rosa" titulo="Como ler estas faixas">
-        As faixas são os <strong>valores ideais (funcionais)</strong> da planilha da equipe, mais restritos que os intervalos de muitos laboratórios. Um resultado fora delas não significa doença. Os laboratórios usam métodos e unidades diferentes, então confira sempre a unidade do laudo e, se precisar, ajuste a faixa no botão de ajuste de cada exame. O botão (i) mostra as faixas graduadas da planilha. Para deixar uma faixa sem limite máximo, deixe o campo "Máx." vazio. O resultado é apenas um apoio: não substitui avaliação clínica nem fecha diagnóstico. Os valores digitados não são salvos.
-      </Aviso>
-
-      <Card className="p-5">
-        <h3 className="serif text-[20px]">Fonte das faixas</h3>
-        <p className="mt-1 text-[14px] text-grafite-2"><strong className="text-grafite">{FONTE_REFERENCIAS.titulo}</strong>, recebida em {dataBR(FONTE_REFERENCIAS.recebidaEm)}. {FONTE_REFERENCIAS.descricao}</p>
-        <details className="mt-3 text-[14px]">
-          <summary className="cursor-pointer font-semibold text-oliva">Referências citadas na planilha ({FONTE_REFERENCIAS.referencias.length})</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-grafite-2">{FONTE_REFERENCIAS.referencias.map(r => <li key={r}>{r}</li>)}</ul>
-          <p className="mt-2 text-grafite-2">A planilha não indica qual referência sustenta cada faixa. Parte delas vem de livros de medicina funcional, não de diretrizes de sociedades científicas.</p>
-        </details>
-      </Card>
     </div>
   )
 }
 
-const dataBR = (iso: string) => iso.split('-').reverse().join('/')
 
 function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => void; children: ReactNode }) {
   return (
