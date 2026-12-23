@@ -6,7 +6,7 @@ import { useApp } from '../store/AppContext'
 import type { ItemCatalogo, TipoItem } from '../data/types'
 import { cx } from './ui'
 
-const ORDEM: TipoItem[] = ['calculadora', 'ferramenta', 'exame', 'conteudo', 'caso', 'trilha', 'aula', 'modelo', 'checklist', 'evento', 'consulta', 'artigo']
+const ORDEM: TipoItem[] = ['calculadora', 'ferramenta', 'exame', 'conteudo', 'caso', 'trilha', 'aula', 'modelo', 'checklist', 'evento', 'consulta', 'artigo', 'mercado']
 
 export function buscar(q: string): ItemCatalogo[] {
   const termos = normalizar(q).split(/\s+/).filter(Boolean)

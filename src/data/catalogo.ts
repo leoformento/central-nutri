@@ -5,6 +5,7 @@ import { CASOS } from './casos'
 import { EVENTOS } from './eventos'
 import { ARTIGOS } from './artigos'
 import { CONSULTA } from './consulta'
+import MERCADO_INDICE from './mercado-indice.json'
 import { AREAS } from '../lib/biblioteca'
 import type { ItemCatalogo, TipoItem, ViewId } from './types'
 
@@ -40,6 +41,7 @@ export const ROTULO_TIPO: Record<TipoItem, string> = {
   evento: 'Eventos',
   artigo: 'Artigos científicos',
   consulta: 'Consulta rápida',
+  mercado: 'Mercado Saudável',
 }
 
 export const CATALOGO: ItemCatalogo[] = [
@@ -52,6 +54,7 @@ export const CATALOGO: ItemCatalogo[] = [
   ...CASOS.map(c => ({ id: c.id, tipo: 'caso' as const, titulo: c.titulo, resumo: `${c.area} · ${c.nivel}. ${c.objetivo}`, categoria: 'Casos clínicos', view: 'academy' as ViewId, param: c.id })),
   ...ARTIGOS.map(a => ({ id: 'art-' + a.id, tipo: 'artigo' as const, titulo: a.tituloPT, resumo: `${a.revista} · ${a.tituloOriginal} · ${a.tags.join(' ')}`, categoria: AREAS[a.area], view: 'biblioteca' as ViewId, param: 'art-' + a.id })),
   ...CONSULTA.map(m => ({ id: m.id, tipo: 'consulta' as const, titulo: m.titulo, resumo: m.resumo + ' ' + m.tags.join(' '), categoria: m.categoria, view: 'biblioteca' as ViewId, param: m.id })),
+  ...MERCADO_INDICE.map(c => ({ id: 'mer-' + c.id, tipo: 'mercado' as const, titulo: `${c.nome} mais saudáveis`, resumo: 'Mercado Saudável: ' + c.termos, categoria: 'Mercado Saudável', view: 'mercado' as ViewId, param: c.id })),
   ...EVENTOS.map(e => ({ id: 'ev-' + e.id, tipo: 'evento' as const, titulo: e.nome, resumo: `${e.cidade}/${e.uf} · ${e.areas.join(', ')} · ${e.dataInicio.split('-').reverse().join('/')}`, categoria: 'Eventos da Nutrição', view: 'eventos' as ViewId, param: 'ev-' + e.id })),
 ]
 

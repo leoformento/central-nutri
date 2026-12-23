@@ -1,4 +1,4 @@
-import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, ClipboardList, CalendarDays, Library, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
+import { ArrowUpRight, Stethoscope, Calculator, GraduationCap, BriefcaseBusiness, ClipboardList, CalendarDays, Library, ShoppingBasket, Clock, Sparkles, Heart, PlayCircle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import { GlobalSearch, useAbrirItem } from '../components/GlobalSearch'
 import { Badge, Card, Folha, ProgressBar, SectionTitle, Button } from '../components/ui'
@@ -22,6 +22,7 @@ const MODULOS: { id: ViewId; titulo: string; texto: string; icon: typeof Stethos
   { id: 'academy', titulo: 'Nutri Academy', texto: 'Trilhas de aprendizagem, quizzes e casos clínicos interativos.', icon: GraduationCap, tom: 'rosa' },
   { id: 'carreira', titulo: 'Minha Carreira', texto: 'Precificação, finanças e planejamento profissional.', icon: BriefcaseBusiness, tom: 'azul' },
   { id: 'consultorio', titulo: 'Meu Consultório', texto: 'Agenda de atendimentos e checklist do dia.', icon: ClipboardList, tom: 'verde' },
+  { id: 'mercado', titulo: 'Mercado Saudável', texto: 'Produtos industrializados mais saudáveis por categoria, com foto e tabela nutricional.', icon: ShoppingBasket, tom: 'azul' },
   { id: 'eventos', titulo: 'Eventos da Nutrição', texto: 'Congressos, simpósios e cursos no Brasil, com datas, valores, prazos e links oficiais.', icon: CalendarDays, tom: 'amarelo' },
 ]
 

@@ -30,7 +30,7 @@ export function ItemCard({ i, extra }: { i: ItemCatalogo; extra?: string }) {
   )
 }
 
-const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'evento', 'artigo', 'consulta']
+const TIPOS: TipoItem[] = ['conteudo', 'exame', 'calculadora', 'ferramenta', 'trilha', 'aula', 'caso', 'modelo', 'checklist', 'evento', 'artigo', 'consulta', 'mercado']
 
 type Aba = 'cientifica' | 'consulta' | 'acervo'
 function abaInicial(param?: string): Aba {

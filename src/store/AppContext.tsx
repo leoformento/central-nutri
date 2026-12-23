@@ -3,7 +3,7 @@ import { usePersistentState, uid } from '../lib/storage'
 import type { ViewId } from '../data/types'
 import { TODAS_AULAS, TRILHAS } from '../data/academy'
 
-export const VIEWS: ViewId[] = ['inicio', 'clinica', 'calculadoras', 'academy', 'carreira', 'consultorio', 'eventos', 'biblioteca', 'perfil']
+export const VIEWS: ViewId[] = ['inicio', 'clinica', 'calculadoras', 'academy', 'carreira', 'consultorio', 'eventos', 'biblioteca', 'mercado', 'perfil']
 
 export interface Perfil {
   nome: string
