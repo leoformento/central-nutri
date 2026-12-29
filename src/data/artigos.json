@@ -1,8 +1,136 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-23",
+  "atualizadoEm": "2026-12-29",
   "metodo": "Acervo inicial com estudos de referência por área, escolhidos manualmente, mais as publicações novas trazidas pela curadoria semanal (busca no PubMed e no medRxiv, DOIs conferidos no Crossref). Os resumos em português são escritos a partir do resumo original de cada artigo e ficam como rascunho até a validação da equipe técnica.",
   "artigos": [
+    {
+      "id": "ashwagandha-desempenho-2026",
+      "tituloOriginal": "Ashwagandha supplementation and exercise performance: a three-level meta-analysis",
+      "tituloPT": "Suplementação de ashwagandha e desempenho no exercício: metanálise de três níveis",
+      "autores": "Huang Z, Deng H, Liu D, et al.",
+      "revista": "Journal of the International Society of Sports Nutrition",
+      "publicadoEm": "2026-12",
+      "citacao": "J Int Soc Sports Nutr. 2026;23(1):2756711. PMID 43241276",
+      "doi": "10.1080/15502783.2026.2756711",
+      "area": "esportiva",
+      "desenho": "rs-ma",
+      "situacao": "publicado",
+      "resumo": "Revisão sistemática com metanálise de 17 ensaios randomizados (860 adultos saudáveis, 99 tamanhos de efeito) sobre o efeito da ashwagandha (Withania somnifera) no desempenho físico.",
+      "achados": [
+        "No conjunto, a ashwagandha melhorou o desempenho no exercício (g de Hedges 0,58; IC 95% 0,37–0,79), mas com heterogeneidade alta: o intervalo de predição (−0,37 a 1,53) inclui o zero.",
+        "Houve melhora na resistência aeróbia (g 0,65; IC 95% 0,37–0,92) e na força (g 0,67; IC 95% 0,23–1,11); resistência muscular e potência não mudaram de forma significativa.",
+        "Nem a dose nem a duração da suplementação explicaram as diferenças entre os estudos."
+      ],
+      "limitacoes": [
+        "A certeza da evidência foi classificada como baixa (GRADE).",
+        "Estudos muito diferentes entre si; o efeito pode não se repetir em outros contextos.",
+        "Só adultos saudáveis: não vale automaticamente para atletas de elite, idosos ou pessoas com doenças."
+      ],
+      "aplicacoes": [
+        "Ajuda a discutir com senso crítico a ashwagandha como suplemento esportivo: há sinal de benefício, mas com evidência de baixa certeza.",
+        "Qualquer uso deve ser avaliado individualmente por profissional, considerando segurança, interações e qualidade do produto."
+      ],
+      "tags": [
+        "ashwagandha",
+        "suplementos",
+        "desempenho",
+        "força",
+        "resistência aeróbia",
+        "metanálise"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-29",
+      "verificadoEm": "2026-12-29"
+    },
+    {
+      "id": "leucina-jejum-alternado-2026",
+      "tituloOriginal": "Dose–response of leucine intake on body composition and blood health markers during weight loss in young adult men—a randomized controlled trial",
+      "tituloPT": "Dose-resposta da ingestão de leucina sobre a composição corporal e marcadores sanguíneos durante a perda de peso em homens adultos jovens: ensaio clínico randomizado",
+      "autores": "Pang BWJ, Yang Y, Teh JPY, et al.",
+      "revista": "Journal of the International Society of Sports Nutrition",
+      "publicadoEm": "2026-12",
+      "citacao": "J Int Soc Sports Nutr. 2026;23(1):2779917. PMID 43229373",
+      "doi": "10.1080/15502783.2026.2779917",
+      "area": "emagrecimento",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Ensaio com 80 homens jovens com IMC ≥ 23 kg/m² em jejum em dias alternados por 4 semanas (125% e 25% da necessidade calórica em dias alternados), sorteados para quatro quantidades de leucina por refeição (0,02; 0,04; 0,06 ou 0,08 g/kg), com composição corporal medida por DXA.",
+      "achados": [
+        "Todos os grupos reduziram as medidas de composição corporal e os marcadores de saúde avaliados ao longo do tempo, exceto a densidade mineral óssea, que não mudou.",
+        "Mais leucina (junto com mais proteína) não melhorou a composição corporal, inclusive a massa muscular, nem os marcadores de saúde em relação às doses menores.",
+        "A única diferença entre os grupos foi no HDL-colesterol (p = 0,028)."
+      ],
+      "limitacoes": [
+        "Só 4 semanas de intervenção.",
+        "Apenas homens jovens: os resultados não valem automaticamente para mulheres, idosos ou pessoas com doenças.",
+        "O resumo não informa o tamanho das mudanças em cada grupo."
+      ],
+      "aplicacoes": [
+        "Sugere cautela com a ideia de que doses maiores de leucina, por si só, preservam a massa muscular durante a perda de peso.",
+        "Útil para discutir estratégias de perda de peso, como o jejum em dias alternados, lembrando que a escolha depende de avaliação individual."
+      ],
+      "tags": [
+        "leucina",
+        "proteína",
+        "jejum em dias alternados",
+        "perda de peso",
+        "massa muscular",
+        "ensaio clínico"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-29",
+      "verificadoEm": "2026-12-29"
+    },
+    {
+      "id": "propaganda-formula-composto-lacteo-2026",
+      "tituloOriginal": "Blurring the Lines: Australian Caregivers' Ability to Distinguish Between Infant Formula and Toddler Milk Advertisements",
+      "tituloPT": "Linhas borradas: a capacidade de cuidadores australianos de distinguir propagandas de fórmula infantil e de leite para crianças pequenas",
+      "autores": "McCann J, Richter APC, Schmidtke A, et al.",
+      "revista": "Maternal & Child Nutrition",
+      "publicadoEm": "2026-10",
+      "citacao": "Matern Child Nutr. 2026;22(4):e70311. PMID 43230594",
+      "doi": "10.1111/mcn.70311",
+      "area": "materno-infantil",
+      "desenho": "ecr",
+      "situacao": "publicado",
+      "resumo": "Experimento randomizado dentro de uma pesquisa com 2.009 cuidadores australianos de crianças de 0 a 48 meses. Cada participante viu três propagandas digitais parecidas, de fórmula infantil ou de leite para crianças pequenas (toddler milk), e tinha de dizer para qual idade era o produto.",
+      "achados": [
+        "Acertar pelo menos duas das três propagandas foi mais comum no grupo da fórmula infantil do que no do leite para crianças pequenas (48% contra 26%).",
+        "Entre as 6.027 propagandas classificadas, as de fórmula infantil foram identificadas corretamente em 47,3% das vezes e as de leite para crianças pequenas em 32,4%.",
+        "A confusão sugere que a propaganda do leite para crianças pequenas pode funcionar como promoção indireta da fórmula infantil."
+      ],
+      "limitacoes": [
+        "As propagandas foram criadas para o estudo, parecidas de propósito; a situação real pode ser diferente.",
+        "Amostra da Austrália, com maioria de mulheres de 35 a 44 anos: pode não representar outros países, como o Brasil."
+      ],
+      "aplicacoes": [
+        "Reforça a importância de proteger o aleitamento materno e de conhecer as regras de propaganda de fórmulas (no Brasil, a NBCAL).",
+        "Útil em ações educativas para ajudar famílias a ler embalagens e propagandas de produtos lácteos infantis com senso crítico."
+      ],
+      "tags": [
+        "fórmula infantil",
+        "composto lácteo",
+        "marketing",
+        "aleitamento materno",
+        "regulação",
+        "NBCAL"
+      ],
+      "validacao": {
+        "status": "rascunho",
+        "por": null,
+        "em": null
+      },
+      "adicionadoEm": "2026-12-29",
+      "verificadoEm": "2026-12-29"
+    },
     {
       "id": "direct-plus-triptofano-2026",
       "tituloOriginal": "Mediterranean diets shift gastrointestinal tryptophan metabolism toward the serotonin pathway with responses linked to gut microbiome composition; insights from the DIRECT-PLUS trial",
